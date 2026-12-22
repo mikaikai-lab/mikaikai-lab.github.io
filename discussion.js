@@ -22,6 +22,7 @@
   let profile = null;
   let moderator = false;
   let recovering = false;
+  let aiAvailable = false;
   let article = null;
   let reportTarget = null;
   let replyTo = null;
@@ -43,7 +44,9 @@
     return;
   }
 
-  const db = sdk.createClient('https://areetgbaaoycaanaaoxj.supabase.co', 'sb_publishable_1fyKwqcbB0YJ-yByMRNQxw_ErcrJE6C', {
+  const projectUrl = 'https://areetgbaaoycaanaaoxj.supabase.co';
+  const publicKey = 'sb_publishable_1fyKwqcbB0YJ-yByMRNQxw_ErcrJE6C';
+  const db = sdk.createClient(projectUrl, publicKey, {
     auth: { detectSessionInUrl: true, flowType: 'pkce' },
   });
 
@@ -94,6 +97,9 @@
 
   function updateComposer() {
     composer.hidden = !profile;
+    const offerAi = Boolean(profile && aiAvailable && !replyTo);
+    document.getElementById('research-ai-request').hidden = !offerAi;
+    if (!offerAi) composer.elements.ask_ai.checked = false;
     document.getElementById('research-login-note').hidden = Boolean(profile);
     document.getElementById('research-reply-to').textContent = replyTo ? '返信先 ' + replyTo.name : 'この研究記録にコメント';
     document.getElementById('research-cancel-reply').hidden = !replyTo;
@@ -105,6 +111,7 @@
     profile = null;
     moderator = false;
     authForm.hidden = Boolean(member) || recovering;
+    document.getElementById('research-google-auth').hidden = Boolean(member) || recovering;
     recoveryForm.hidden = !recovering;
     profileForm.hidden = true;
     document.getElementById('research-signout').hidden = !member;
@@ -135,6 +142,29 @@
     if (article && dialog.open) void loadThread();
   }
 
+  const google = document.getElementById('research-google-signin');
+  const googleNotice = document.getElementById('research-google-notice');
+  google.disabled = true;
+  googleNotice.textContent = 'Googleログインの設定を確認中…';
+  fetch(projectUrl + '/auth/v1/settings', { headers: { apikey: publicKey } })
+    .then(async response => response.ok && (await response.json()).external?.google === true)
+    .then(available => {
+      google.disabled = !available;
+      googleNotice.textContent = available ? '' : 'Googleログインは準備中です。';
+    })
+    .catch(() => { googleNotice.textContent = 'Googleログインの状態を確認できませんでした。'; });
+  google.addEventListener('click', () => void submit(google, googleNotice, async () => {
+    data(await db.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: home, queryParams: { prompt: 'select_account' } },
+    }));
+  }));
+
+  db.rpc('research_ai_enabled').then(result => {
+    aiAvailable = result.data === true;
+    updateComposer();
+  });
+
   db.auth.onAuthStateChange((event, session) => {
     if (event === 'PASSWORD_RECOVERY') recovering = true;
     if (event === 'SIGNED_OUT') recovering = false;
@@ -147,16 +177,8 @@
     const values = new FormData(authForm);
     const email = String(values.get('email')).trim();
     const password = values.get('password');
-    if (button?.value === 'register' && password.length < 10) {
-      status.textContent = '登録用パスワードは10文字以上にしてください。';
-      return;
-    }
     void submit(button, status, async () => {
-      const registration = button?.value === 'register';
-      const response = registration
-        ? data(await db.auth.signUp({ email, password, options: { emailRedirectTo: home } }))
-        : data(await db.auth.signInWithPassword({ email, password }));
-      if (registration && !response.session) status.textContent = '確認メールが届いたらリンクを開いてください。';
+      data(await db.auth.signInWithPassword({ email, password }));
       authForm.elements.password.value = '';
     });
   });
@@ -337,8 +359,11 @@
     const parent = replyTo?.id ?? null;
     const body = composer.elements.body.value.trim();
     if (!body) return;
+    const wantsAi = aiAvailable && !parent && composer.elements.ask_ai.checked;
     void submit(event.submitter, commentStatus, async () => {
-      data(await db.from('research_comments').insert({ article_id: target.id, author_id: member.id, parent_id: parent, body }));
+      data(await db.from('research_comments').insert({
+        article_id: target.id, author_id: member.id, parent_id: parent, body, ai_requested: wantsAi,
+      }));
       if (article !== target) return;
       commentStatus.textContent = '送信しました。管理者の承認後に公開されます。';
       composer.reset();
