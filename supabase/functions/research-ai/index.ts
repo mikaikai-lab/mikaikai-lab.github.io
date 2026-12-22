@@ -24,15 +24,17 @@ const instructions = [
   '実在の事実を断言したり、能力や超常的な説明を肯定したりせず、観察されたことの違いや別の説明の余地をたずねる。',
   '個人を特定する情報を求めず、引用せず、URL、資料名、医療・法律・安全の助言、手順や方法、勧誘を書かない。',
   '自傷、暴力、危険行為、嫌がらせ、個人情報、なりすまし、医療、または不明なら SKIP のみ返す。',
-  '出力は10〜140文字の自然な日本語で、最後は全角の「？」。見出し、思考過程、引用、署名は不要。',
+  '出力は10〜140文字の自然な日本語の質問一文のみ。最後は全角の「？」。前置き、根拠のない解説、見出し、思考過程、引用、署名は不要。',
 ].join('\n');
 
 function replyText(raw: unknown): string | null {
   if (typeof raw !== 'string') return null;
-  const value = raw.trim();
+  const text = raw.trim();
+  if (privateOrSensitive.test(text) || protocolText.test(text)) return null;
+  const value = text.split(/[。！!]/u).at(-1)?.trim() ?? '';
   if (value.length < 10 || value.length > 140 || !/^[^\r\n]+？$/u.test(value)) return null;
   if ((value.match(/[?？]/gu) ?? []).length !== 1 || !/[ぁ-んァ-ヿ一-龯]/u.test(value)) return null;
-  return privateOrSensitive.test(value) || protocolText.test(value) ? null : value;
+  return protocolText.test(value) ? null : value;
 }
 
 function json(status: number, code: string): Response {
