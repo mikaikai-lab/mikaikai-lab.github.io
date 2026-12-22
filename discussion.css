@@ -24,6 +24,8 @@
 .research-dialog .tag { margin-inline: .35rem; }
 .research-comment { border-top: 1px solid #ddd; margin-top: .75rem; padding-block: .6rem; }
 .research-replies { margin-inline-start: .75rem; padding-inline-start: .75rem; border-inline-start: 1px solid #ccc; }
+.research-replies-compact { border-inline-start: 1px solid #ccc; margin-inline-start: -1px; }
+.research-reply-context { display: block; margin-top: .25rem; }
 .research-body { white-space: pre-wrap; }
 .research-open { display: block; margin-top: .65rem; }
 .research-ai-choice { display: flex; align-items: center; gap: .5rem; }

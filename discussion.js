@@ -19,7 +19,7 @@
   const reportForm = document.getElementById('research-report');
   const home = new URL('./', location.href).href;
   const pageSize = 25;
-  const maxReplyDepth = 6;
+  const autoExpandLimit = 12;
   const fields = 'id,article_id,author_id,parent_id,body,created_at,status,is_ai,research_profiles!research_comments_author_id_fkey(nickname)';
   const dateFormat = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Tokyo' });
   let member = null;
@@ -235,26 +235,36 @@
 
   async function readComments(parent, offset) {
     let query = db.from('research_comments').select(fields).eq('article_id', article.id);
+    query = member ? query.or('status.eq.published,and(status.eq.pending,author_id.eq.' + member.id + ')')
+      : query.eq('status', 'published');
     query = parent ? query.eq('parent_id', parent) : query.is('parent_id', null);
     const rows = data(await query.order('created_at', { ascending: Boolean(parent) }).order('id')
       .range(offset, offset + pageSize - 1));
     const ids = rows.filter(row => row.status === 'published').map(row => row.id);
     if (!ids.length) return rows;
-    const [totals, active] = await Promise.all([
+    const [totals, active, branches] = await Promise.all([
       db.rpc('research_reaction_totals', { comment_ids: ids }),
       member ? db.from('research_reactions').select('comment_id').eq('user_id', member.id).in('comment_id', ids) : { data: [] },
+      db.rpc('research_reply_parents', { parent_ids: ids }),
     ]);
     const counts = new Map(data(totals).map(item => [item.comment_id, item.total]));
     const reacted = new Set(data(active).map(item => item.comment_id));
-    return rows.map(row => ({ ...row, count: counts.get(row.id) ?? 0, reacted: reacted.has(row.id) }));
+    const replyParents = new Set((branches.data ?? []).map(item => item.parent_id));
+    return rows.map(row => ({
+      ...row,
+      count: counts.get(row.id) ?? 0,
+      reacted: reacted.has(row.id),
+      hasReplies: branches.error ? null : replyParents.has(row.id),
+    }));
   }
 
-  function commentCard(row, depth) {
+  function commentCard(row, depth, parentName, expansions) {
     const card = element('div', undefined, 'research-comment');
     const name = row.is_ai ? 'AI主任研究員' : row.research_profiles?.nickname ?? '研究員';
     card.append(element('strong', name));
     if (row.is_ai) card.append(element('small', ' AIによる返信', 'tag'));
     card.append(element('small', ' ' + dateFormat.format(new Date(row.created_at))));
+    if (depth >= 3) card.append(element('small', '返信先 ' + parentName, 'research-reply-context'));
     card.append(element('p', row.body, 'research-body'));
     if (row.status !== 'published') {
       card.append(element('small', row.status === 'hidden' ? '非表示' : '承認待ち'));
@@ -281,37 +291,40 @@
       reportForm.elements.reason.focus();
     }));
     card.append(controls);
-    if (depth < maxReplyDepth) {
-      const host = element('div');
-      const message = element('p');
-      message.setAttribute('role', 'status');
-      message.hidden = true;
-      host.append(message);
-      const replies = element('div', undefined, 'research-replies');
-      const loadReplies = () => {
-        expand.remove();
-        const page = element('div');
-        replies.replaceChildren(page);
-        return appendPage(page, row.id, 0, generation, depth + 1);
-      };
-      const expand = action('返信を見る', () => { void loadReplies(); });
-      if (profile) {
-        const reply = action('返信', () => {
-          if (composerSubmit.disabled) return;
-          replyTo = { id: row.id, name, host, message, loadReplies, button: reply };
-          message.hidden = false;
-          message.textContent = '';
-          updateComposer();
-          composer.elements.body.focus();
-        });
-        controls.insertBefore(reply, reaction.nextSibling);
-      }
-      card.append(host, expand, replies);
+    const host = element('div');
+    const message = element('p');
+    message.setAttribute('role', 'status');
+    message.hidden = true;
+    host.append(message);
+    const replies = element('div', undefined, depth < 2 ? 'research-replies' : 'research-replies-compact');
+    const loadReplies = (budget = { remaining: autoExpandLimit }) => {
+      expand.remove();
+      const page = element('div');
+      replies.replaceChildren(page);
+      return appendPage(page, row.id, 0, generation, depth + 1, name, budget);
+    };
+    const expand = action('返信を見る', () => { void loadReplies(); });
+    expand.hidden = row.hasReplies === false;
+    if (profile) {
+      const reply = action('返信', () => {
+        if (composerSubmit.disabled) return;
+        replyTo = { id: row.id, name, host, message, loadReplies, button: reply };
+        message.hidden = false;
+        message.textContent = '';
+        updateComposer();
+        composer.elements.body.focus();
+      });
+      controls.insertBefore(reply, reaction.nextSibling);
+    }
+    card.append(host, expand, replies);
+    if (row.hasReplies && expansions.remaining > 0) {
+      expansions.remaining--;
+      void loadReplies(expansions);
     }
     return card;
   }
 
-  async function appendPage(container, parent, offset, requestGeneration, depth) {
+  async function appendPage(container, parent, offset, requestGeneration, depth, parentName, expansions) {
     const notice = element('p', '読み込み中…');
     container.append(notice);
     try {
@@ -319,11 +332,11 @@
       if (requestGeneration !== generation) return;
       notice.remove();
       if (!rows.length && offset === 0) container.append(element('p', parent ? '返信はまだありません。' : 'コメントはまだありません。'));
-      for (const row of rows) container.append(commentCard(row, depth));
+      for (const row of rows) container.append(commentCard(row, depth, parentName, expansions));
       if (rows.length === pageSize) {
         const more = action('さらに表示', () => {
           more.remove();
-          void appendPage(container, parent, offset + pageSize, requestGeneration, depth);
+          void appendPage(container, parent, offset + pageSize, requestGeneration, depth, parentName, { remaining: autoExpandLimit });
         });
         container.append(more);
       }
@@ -333,7 +346,7 @@
       container.append(action('再読み込み', event => {
         event.currentTarget.remove();
         notice.remove();
-        void appendPage(container, parent, offset, requestGeneration, depth);
+        void appendPage(container, parent, offset, requestGeneration, depth, parentName, expansions);
       }));
     }
   }
@@ -343,7 +356,7 @@
     replyTo = null;
     updateComposer();
     thread.replaceChildren();
-    await appendPage(thread, null, 0, current, 0);
+    await appendPage(thread, null, 0, current, 0, null, { remaining: autoExpandLimit });
   }
 
   function closeReport() {
