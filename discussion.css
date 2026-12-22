@@ -1,0 +1,28 @@
+#research-auth-form, #research-profile-form, #research-recovery-form, #research-composer, #research-report {
+  display: grid;
+  gap: .55rem;
+  margin-block: 1rem;
+}
+#research-auth [hidden], .research-dialog [hidden] { display: none !important; }
+#research-auth input { max-width: 32rem; }
+.research-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.research-controls button, .research-dialog button { padding: .45rem .75rem; }
+.research-dialog {
+  width: min(44rem, calc(100% - 1.5rem));
+  max-height: calc(100% - 1.5rem);
+  border: 1px solid #aaa;
+  padding: clamp(.9rem, 4vw, 1.6rem);
+  background: #fff;
+  color: #171717;
+  overflow-wrap: anywhere;
+}
+.research-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+.research-dialog h2 { margin: .5rem 0; }
+.research-dialog textarea { width: 100%; min-height: 5rem; font: inherit; border: 1px solid #aaa; padding: .6rem; }
+.research-dialog button:disabled { opacity: .65; cursor: default; }
+.research-dialog button[aria-pressed="true"] { border-color: #222; background: #222; color: #fff; }
+.research-dialog .tag { margin-inline: .35rem; }
+.research-comment { border-top: 1px solid #ddd; margin-top: .75rem; padding-block: .6rem; }
+.research-replies { margin-inline-start: .75rem; padding-inline-start: .75rem; border-inline-start: 1px solid #ccc; }
+.research-body { white-space: pre-wrap; }
+.research-open { display: block; margin-top: .65rem; }
