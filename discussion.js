@@ -11,6 +11,9 @@
   const admin = document.getElementById('research-admin');
   const thread = document.getElementById('research-thread');
   const composer = document.getElementById('research-composer');
+  const composerSubmit = composer.querySelector('button[type="submit"]');
+  const composerHome = document.createComment('Article comment form');
+  composer.before(composerHome);
   const commentStatus = document.getElementById('research-comment-status');
   const moderation = document.getElementById('research-moderation');
   const reportForm = document.getElementById('research-report');
@@ -96,6 +99,11 @@
   }
 
   function updateComposer() {
+    if (replyTo) {
+      if (composer.parentElement !== replyTo.host) replyTo.host.prepend(composer);
+    } else if (composerHome.nextSibling !== composer) {
+      composerHome.after(composer);
+    }
     composer.hidden = !profile;
     const offerAi = Boolean(profile && aiAvailable && !replyTo);
     document.getElementById('research-ai-request').hidden = !offerAi;
@@ -103,6 +111,7 @@
     document.getElementById('research-login-note').hidden = Boolean(profile);
     document.getElementById('research-reply-to').textContent = replyTo ? '返信先 ' + replyTo.name : 'この研究記録にコメント';
     document.getElementById('research-cancel-reply').hidden = !replyTo;
+    composerSubmit.textContent = replyTo ? '返信を送る' : 'コメントを送る';
   }
 
   async function refreshMember(session) {
@@ -265,24 +274,38 @@
     reaction.disabled = !profile;
     reaction.setAttribute('aria-pressed', String(row.reacted));
     controls.append(reaction);
-    if (profile && !row.parent_id) controls.append(action('返信', () => {
-      replyTo = { id: row.id, name };
-      updateComposer();
-      composer.elements.body.focus();
-    }));
     if (profile && row.author_id !== member.id) controls.append(action('通報', () => {
       reportTarget = row.id;
       reportForm.hidden = false;
       reportForm.elements.reason.focus();
     }));
     card.append(controls);
-    if (!row.parent_id) {
+    if (!row.parent_id || row.is_ai) {
+      const host = element('div');
+      const message = element('p');
+      message.setAttribute('role', 'status');
+      message.hidden = true;
+      host.append(message);
       const replies = element('div', undefined, 'research-replies');
-      const expand = action('返信を見る', () => {
+      const loadReplies = () => {
         expand.remove();
-        void appendPage(replies, row.id, 0, generation);
-      });
-      card.append(expand, replies);
+        const page = element('div');
+        replies.replaceChildren(page);
+        return appendPage(page, row.id, 0, generation);
+      };
+      const expand = action('返信を見る', () => { void loadReplies(); });
+      if (profile) {
+        const reply = action('返信', () => {
+          if (composerSubmit.disabled) return;
+          replyTo = { id: row.id, name, host, message, loadReplies, button: reply };
+          message.hidden = false;
+          message.textContent = '';
+          updateComposer();
+          composer.elements.body.focus();
+        });
+        controls.insertBefore(reply, reaction.nextSibling);
+      }
+      card.append(host, expand, replies);
     }
     return card;
   }
@@ -316,8 +339,9 @@
 
   async function loadThread() {
     const current = ++generation;
-    thread.replaceChildren();
+    replyTo = null;
     updateComposer();
+    thread.replaceChildren();
     await appendPage(thread, null, 0, current);
   }
 
@@ -348,27 +372,41 @@
   document.getElementById('research-join-link').addEventListener('click', () => dialog.close());
   document.getElementById('research-cancel-report').addEventListener('click', closeReport);
   document.getElementById('research-cancel-reply').addEventListener('click', () => {
+    const previous = replyTo;
+    if (composerSubmit.disabled) return;
     replyTo = null;
     updateComposer();
+    if (previous) {
+      previous.message.hidden = true;
+      previous.button.focus();
+    }
   });
 
   composer.addEventListener('submit', event => {
     event.preventDefault();
     if (!profile || !article || !dialog.open) return;
     const target = article;
-    const parent = replyTo?.id ?? null;
+    const reply = replyTo;
+    const parent = reply?.id ?? null;
     const body = composer.elements.body.value.trim();
     if (!body) return;
     const wantsAi = aiAvailable && !parent && composer.elements.ask_ai.checked;
-    void submit(event.submitter, commentStatus, async () => {
+    const message = reply?.message ?? commentStatus;
+    void submit(event.submitter, message, async () => {
       data(await db.from('research_comments').insert({
         article_id: target.id, author_id: member.id, parent_id: parent, body, ai_requested: wantsAi,
       }));
-      if (article !== target) return;
-      commentStatus.textContent = '送信しました。管理者の承認後に公開されます。';
+      if (article !== target || !dialog.open || replyTo !== reply) return;
+      message.textContent = '送信しました。管理者の承認後に公開されます。';
       composer.reset();
       replyTo = null;
-      await loadThread();
+      if (reply) {
+        updateComposer();
+        reply.button.focus();
+        await reply.loadReplies();
+      } else {
+        await loadThread();
+      }
     });
   });
 
