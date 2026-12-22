@@ -30,7 +30,16 @@
 
   const sdk = window.supabase;
   if (!sdk) {
-    status.textContent = '研究員機能を読み込めませんでした。再読み込みしてください。';
+    const message = '研究員機能を読み込めませんでした。再読み込みしてください。';
+    status.textContent = message;
+    archive.addEventListener('click', event => {
+      if (!event.target.closest('button[data-research-discuss]')) return;
+      document.getElementById('research-article-title').textContent = event.target.closest('article').querySelector('h3').textContent;
+      commentStatus.textContent = message;
+      dialog.showModal();
+    });
+    document.getElementById('research-dialog-close').addEventListener('click', () => dialog.close());
+    document.getElementById('research-join-link').addEventListener('click', () => dialog.close());
     return;
   }
 
