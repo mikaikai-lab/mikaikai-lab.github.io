@@ -1,0 +1,38 @@
+[
+  {
+    "id": "sample-1",
+    "title": "幽霊はなぜ衣服を着ているのか？",
+    "category": "超常現象",
+    "classification": "仮説・考察",
+    "summary": "幽霊の存在を仮定したとき、衣服まで現れるという語りをどう説明できるだろうか。目撃者の認識や文化的背景という観点から考える。",
+    "question": "あなたならどう説明しますか？",
+    "sample": true,
+    "published": null,
+    "sources": [],
+    "corrections": []
+  },
+  {
+    "id": "sample-2",
+    "title": "神隠しという言葉を考える",
+    "category": "民俗伝承",
+    "classification": "歴史・伝承",
+    "summary": "神隠しという語りを、地域の歴史や人々の世界観から考えるための研究テーマ。",
+    "question": "地域に残る言い伝えはありますか？",
+    "sample": true,
+    "published": null,
+    "sources": [],
+    "corrections": []
+  },
+  {
+    "id": "sample-3",
+    "title": "意識をコピーしたら同じ人なのか",
+    "category": "人類未来",
+    "classification": "思考実験",
+    "summary": "仮に記憶を完全に複製できるとしたら、複製された存在は元の人物と同一なのだろうか。",
+    "question": "記憶と人格は同じものだと思いますか？",
+    "sample": true,
+    "published": null,
+    "sources": [],
+    "corrections": []
+  }
+]
