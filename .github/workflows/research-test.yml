@@ -1,0 +1,19 @@
+name: Mikaikai Research Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  research-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Start research system
+        run: |
+          echo "未解界研究所"
+          echo "研究システム起動成功"
+          echo "未知を恐れず、既知を疑い、真理を探究する。"
+          date
