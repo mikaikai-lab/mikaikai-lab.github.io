@@ -169,3 +169,4 @@ $$;
 revoke all on function research_private.run_ai_worker(boolean) from public, anon, authenticated;
 
 select cron.schedule('research-ai-replies', '11,41 * * * *', 'select research_private.run_ai_worker()');
+
