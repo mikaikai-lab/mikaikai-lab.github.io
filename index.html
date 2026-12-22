@@ -76,4 +76,4 @@ function render(){const q=search.value.trim().toLowerCase();const rows=data.filt
 search.addEventListener('input',render);
 fetch('./articles.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('archive');return r.json()}).then(a=>{if(!Array.isArray(a))throw Error('format');data=a.sort((x,y)=>(y.published||'').localeCompare(x.published||''));render();const id=decodeURIComponent(location.hash.slice(1));const target=document.getElementById(id);if(target?.tagName==='ARTICLE'){target.querySelector('details').open=true;target.scrollIntoView()}}).catch(()=>{count.textContent='研究記録を読み込めませんでした。再読み込みしてください。'});
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous" defer></script>
-<script src="./discussion.js?v=2" defer></script></body></html>
+<script src="./discussion.js?v=3" defer></script></body></html>

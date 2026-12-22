@@ -19,6 +19,7 @@
   const reportForm = document.getElementById('research-report');
   const home = new URL('./', location.href).href;
   const pageSize = 25;
+  const maxReplyDepth = 6;
   const fields = 'id,article_id,author_id,parent_id,body,created_at,status,is_ai,research_profiles!research_comments_author_id_fkey(nickname)';
   const dateFormat = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Tokyo' });
   let member = null;
@@ -248,7 +249,7 @@
     return rows.map(row => ({ ...row, count: counts.get(row.id) ?? 0, reacted: reacted.has(row.id) }));
   }
 
-  function commentCard(row) {
+  function commentCard(row, depth) {
     const card = element('div', undefined, 'research-comment');
     const name = row.is_ai ? 'AI主任研究員' : row.research_profiles?.nickname ?? '研究員';
     card.append(element('strong', name));
@@ -280,7 +281,7 @@
       reportForm.elements.reason.focus();
     }));
     card.append(controls);
-    if (!row.parent_id || row.is_ai) {
+    if (depth < maxReplyDepth) {
       const host = element('div');
       const message = element('p');
       message.setAttribute('role', 'status');
@@ -291,7 +292,7 @@
         expand.remove();
         const page = element('div');
         replies.replaceChildren(page);
-        return appendPage(page, row.id, 0, generation);
+        return appendPage(page, row.id, 0, generation, depth + 1);
       };
       const expand = action('返信を見る', () => { void loadReplies(); });
       if (profile) {
@@ -310,7 +311,7 @@
     return card;
   }
 
-  async function appendPage(container, parent, offset, requestGeneration) {
+  async function appendPage(container, parent, offset, requestGeneration, depth) {
     const notice = element('p', '読み込み中…');
     container.append(notice);
     try {
@@ -318,11 +319,11 @@
       if (requestGeneration !== generation) return;
       notice.remove();
       if (!rows.length && offset === 0) container.append(element('p', parent ? '返信はまだありません。' : 'コメントはまだありません。'));
-      for (const row of rows) container.append(commentCard(row));
+      for (const row of rows) container.append(commentCard(row, depth));
       if (rows.length === pageSize) {
         const more = action('さらに表示', () => {
           more.remove();
-          void appendPage(container, parent, offset + pageSize, requestGeneration);
+          void appendPage(container, parent, offset + pageSize, requestGeneration, depth);
         });
         container.append(more);
       }
@@ -332,7 +333,7 @@
       container.append(action('再読み込み', event => {
         event.currentTarget.remove();
         notice.remove();
-        void appendPage(container, parent, offset, requestGeneration);
+        void appendPage(container, parent, offset, requestGeneration, depth);
       }));
     }
   }
@@ -342,7 +343,7 @@
     replyTo = null;
     updateComposer();
     thread.replaceChildren();
-    await appendPage(thread, null, 0, current);
+    await appendPage(thread, null, 0, current, 0);
   }
 
   function closeReport() {
