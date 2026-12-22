@@ -16,7 +16,7 @@
   const reportForm = document.getElementById('research-report');
   const home = new URL('./', location.href).href;
   const pageSize = 25;
-  const fields = 'id,article_id,author_id,parent_id,body,created_at,status,is_ai,research_profiles(nickname)';
+  const fields = 'id,article_id,author_id,parent_id,body,created_at,status,is_ai,research_profiles!research_comments_author_id_fkey(nickname)';
   const dateFormat = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Tokyo' });
   let member = null;
   let profile = null;
@@ -357,7 +357,7 @@
     adminStatus.textContent = '読み込み中…';
     const [pending, reports] = await Promise.all([
       db.from('research_comments').select(fields).eq('status', 'pending').order('created_at').limit(50),
-      db.from('research_reports').select('comment_id,reason,created_at,research_comments(' + fields + ')')
+      db.from('research_reports').select('comment_id,reason,created_at,research_comments!research_reports_comment_id_fkey(' + fields + ')')
         .eq('resolved', false).order('created_at').limit(50),
     ]);
     if (!moderator || !moderation.open) return;
