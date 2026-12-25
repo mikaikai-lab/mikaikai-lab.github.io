@@ -108,3 +108,26 @@ button:disabled { cursor: default; opacity: .65; }
   .hero-destinations { grid-template-columns: 1fr; }
   .hero-destinations span { display: inline; margin-inline-start: .55rem; }
 }
+
+.home-featured {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.25rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--border);
+  border-inline-start: .25rem solid var(--accent);
+  background: var(--surface);
+}
+.home-featured h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--accent);
+  font-size: .9rem;
+}
+.home-featured h3 { margin: .25rem 0 0; font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.45; }
+.home-featured p { margin: .3rem 0 0; }
+.home-featured-link { color: var(--accent); font-weight: 650; text-underline-offset: .18em; }
