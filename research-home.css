@@ -131,3 +131,14 @@ button:disabled { cursor: default; opacity: .65; }
 .home-featured h3 { margin: .25rem 0 0; font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.45; }
 .home-featured p { margin: .3rem 0 0; }
 .home-featured-link { color: var(--accent); font-weight: 650; text-underline-offset: .18em; }
+
+.x-topic-links { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.x-topic-links a {
+  display: block;
+  padding: .45rem .75rem;
+  border: 1px solid var(--border);
+  background: var(--raised);
+  color: var(--accent);
+  text-decoration: none;
+}
+.x-topic-links a:hover { background: var(--hover); text-decoration: underline; }
