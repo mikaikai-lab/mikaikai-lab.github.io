@@ -4,7 +4,7 @@
   const join = document.getElementById('research-auth');
   const dialog = document.getElementById('research-dialog');
   const dialogContent = dialog.querySelector('.research-dialog-content');
-  const archive = document.getElementById('items');
+  const discussionArea = document.querySelector('main');
   const status = document.getElementById('research-auth-status');
   const authForm = document.getElementById('research-auth-form');
   const profileForm = document.getElementById('research-profile-form');
@@ -62,7 +62,7 @@
   if (!sdk) {
     const message = '研究員機能を読み込めませんでした。再読み込みしてください。';
     status.textContent = message;
-    archive.addEventListener('click', event => {
+    discussionArea.addEventListener('click', event => {
       if (!event.target.closest('button[data-research-discuss]')) return;
       document.getElementById('research-article-title').textContent = event.target.closest('article').querySelector('h3').textContent;
       commentStatus.textContent = message;
@@ -129,13 +129,16 @@
       composerHome.after(composer);
     }
     composer.hidden = !profile;
-    const offerAi = Boolean(profile && aiAvailable && !replyTo);
+    const isRequest = article?.isRequest ?? false;
+    const offerAi = Boolean(profile && aiAvailable && !replyTo && !isRequest);
     document.getElementById('research-ai-request').hidden = !offerAi;
     if (!offerAi) composer.elements.ask_ai.checked = false;
     document.getElementById('research-login-note').hidden = Boolean(profile);
-    document.getElementById('research-reply-to').textContent = replyTo ? '返信先 ' + replyTo.name : 'この研究記録にコメント';
+    const subject = isRequest ? '調べてほしいこと' : 'この研究記録にコメント';
+    document.getElementById('research-reply-to').textContent = replyTo ? '返信先 ' + replyTo.name : subject;
     document.getElementById('research-cancel-reply').hidden = !replyTo;
-    composerSubmit.textContent = replyTo ? '返信を送る' : 'コメントを送る';
+    const submitLabel = isRequest ? '調査依頼を送る' : 'コメントを送る';
+    composerSubmit.textContent = replyTo ? '返信を送る' : submitLabel;
   }
 
   async function refreshMember(session) {
@@ -388,11 +391,15 @@
     reportForm.hidden = true;
   }
 
-  archive.addEventListener('click', event => {
+  discussionArea.addEventListener('click', event => {
     const trigger = event.target.closest('button[data-research-discuss]');
     if (!trigger) return;
     const card = trigger.closest('article');
-    article = { id: card.id, title: card.querySelector('h3').textContent };
+    article = {
+      id: card.id,
+      title: card.querySelector('h3').textContent,
+      isRequest: card.hasAttribute('data-research-request'),
+    };
     replyTo = null;
     composer.reset();
     closeReport();
