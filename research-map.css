@@ -1,0 +1,74 @@
+#field-map { margin-block-end: 2rem; }
+#field-map > p { margin-block: 0 1rem; }
+.field-map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(16rem, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+#field-map-canvas {
+  z-index: 0;
+  height: clamp(21rem, 55vw, 32rem);
+  border: 1px solid #c9c7c0;
+  background: #eae9e3;
+  font-family: inherit;
+}
+#field-map-status { margin: .5rem 0 0; font-size: .9rem; }
+.field-map-places {
+  display: grid;
+  gap: .65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.field-map-place {
+  display: grid;
+  grid-template-columns: minmax(4.75rem, 30%) minmax(0, 1fr);
+  align-items: start;
+  gap: .65rem;
+  padding: .7rem;
+  border: 1px solid #ddd;
+  background: #fff;
+}
+.field-map-place h3 { margin: 0; font-size: 1rem; line-height: 1.45; }
+.field-map-place p { margin: .25rem 0 0; font-size: .8rem; line-height: 1.55; }
+.field-map-photo { margin: 0; }
+.field-map-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 11rem;
+  object-fit: contain;
+  background: #eeece5;
+}
+.field-map-photo figcaption {
+  margin-top: .2rem;
+  font-size: .68rem;
+  color: #514d47;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.field-map-place .field-map-photo img { max-height: 5rem; }
+.field-map-popup h3 { margin-block: 0 .25rem; font-size: 1rem; }
+.field-map-popup .field-map-photo { margin-block: .5rem; }
+.field-map-popup-links { display: flex; flex-wrap: wrap; column-gap: .7rem; row-gap: .25rem; }
+.field-map-popup a, .field-map-place a { text-underline-offset: .14em; }
+.field-map-pin { background: transparent; }
+.field-map-pin span {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  background: #783942;
+  box-shadow: 0 1px 4px #3229;
+  font: 700 15px/1 system-ui, sans-serif;
+}
+.field-map-pin:focus-visible { outline: 2px solid #171717; outline-offset: 3px; border-radius: 50%; }
+@media (max-width: 720px) {
+  .field-map-layout { grid-template-columns: minmax(0, 1fr); }
+  #field-map-canvas { height: 22rem; }
+  .field-map-place { grid-template-columns: 5rem minmax(0, 1fr); }
+}

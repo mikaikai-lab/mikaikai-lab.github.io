@@ -184,5 +184,95 @@
     "published": null,
     "sources": [],
     "corrections": []
+  },
+  {
+    "id": "FILE-000013",
+    "category": "民俗伝承",
+    "title": "品川に、なぜ小さな富士山があるのか？",
+    "classification": "民俗・文化財",
+    "summary": "北品川の品川神社にある人工の山。富士山に登れない人も山肌に触れられるようにと造られた富士塚をたどる。",
+    "body": "【現地に残るもの】品川神社の境内には、石段の登山口がある小さな築山が残る。品川区は、富士山を信仰した富士講の人々が、遠くから富士山を拝み、実際の富士山に登れない人も山肌に触れられるように造った場所だと説明している。\n\n【資料から分かること】品川区によると、最初の築造は1869年。北品川宿を中心とする講の人々が造り、いったん壊されたあと1872年に再築した。完成時の日記には近郷から人が集まって山開きをしたことも記されている。のちに第一京浜の建設で東側が削られ、今見られる形になった。\n\n【現地写真の見どころ】写真に写る登山口から山へ向かう造りを見てみたい。遠い山への信仰が身近な地形として残った例だ。今見える石段から、かつての山開きをどう思い描けるだろう。",
+    "question": "あなたの近所にも、小さな山や石碑など、由来が気になる場所はありますか？",
+    "sample": false,
+    "published": "2026-12-25",
+    "sources": [
+      "品川区｜品川神社富士塚（品川富士） https://www.city.shinagawa.tokyo.jp/bunka/bunkazaikanko/1003758/1003759/1003792.html"
+    ],
+    "corrections": [],
+    "location": {
+      "name": "品川神社富士塚",
+      "area": "品川区・北品川",
+      "lat": 35.618389,
+      "lon": 139.740472,
+      "photo": {
+        "src": "./photos/field-map/shinagawa-fujizuka.jpg",
+        "alt": "品川神社の富士塚に続く石段と登山口",
+        "credit": "Tak1701d",
+        "year": "2013",
+        "source": "https://commons.wikimedia.org/wiki/File:Shinagawa_Jinja_Fujizuka_01.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    }
+  },
+  {
+    "id": "FILE-000014",
+    "category": "怪異地理",
+    "title": "旧東海道の鈴ヶ森に、なぜ供養塔が残るのか？",
+    "classification": "史跡・芸能",
+    "summary": "南大井の鈴ヶ森に残る刑場跡と供養塔を手がかりに、史跡の記憶が歌舞伎の舞台にどう残ったかを考える。",
+    "body": "【現地に残るもの】しながわ観光協会によると、鈴ヶ森刑場は1651年、東海道に面する場所に開かれた。南大井の大経寺には、1698年の銘がある題目供養塔が残る。塔は、かつてここに処刑場があったということと、そこで亡くなった人々を供養してきたことを伝える手がかりになる。\n\n【歌舞伎の中の鈴ヶ森】この供養塔は歌舞伎『浮世柄比翼稲妻（鈴ヶ森）』の舞台でも知られている。舞台で語られる人物や出来事を調べるときは、石塔の銘や史跡の資料と、劇として演出された物語を分けて読むと、同じ地名に重なった二つの記憶を追いやすい。\n\n【現地写真の見どころ】掲載写真は2012年に撮影された記録。現在と見比べる機会があれば、石碑の位置や案内板の変化にも目を向けてみたい。",
+    "question": "昔の街道や坂道の名前から、地域に残る話を調べたことはありますか？",
+    "sample": false,
+    "published": "2026-12-25",
+    "sources": [
+      "しながわ観光協会｜鈴ヶ森刑場跡・題目供養塔 https://shinagawa-kanko.or.jp/spot/suzukamorikeijouseki/"
+    ],
+    "corrections": [],
+    "location": {
+      "name": "鈴ヶ森刑場跡",
+      "area": "品川区・南大井",
+      "lat": 35.591856,
+      "lon": 139.736541,
+      "photo": {
+        "src": "./photos/field-map/suzugamori.jpg",
+        "alt": "鈴ヶ森刑場跡に残る石碑と囲い",
+        "credit": "se7en",
+        "year": "2012",
+        "source": "https://commons.wikimedia.org/wiki/File:Suzugamori_execution_ground_site,_Tokyo_-_Aug_26,_2012.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    }
+  },
+  {
+    "id": "FILE-000015",
+    "category": "民俗伝承",
+    "title": "ビル街の真ん中に、なぜ将門塚があるのか？",
+    "classification": "史跡・伝承",
+    "summary": "大手町に残る平将門の供養の場所。石碑が伝える歴史と、将門の首が東国へ飛んだという伝承をたどる。",
+    "body": "【現地に残るもの】千代田区大手町には、平将門を供養する将門塚がある。千代田区観光協会によると、この場所は江戸時代には大名・酒井雅楽頭の上屋敷の中庭だった。観光協会は、塚そのものは関東大震災後の大蔵省再建の際に崩されたと伝えている。現在の写真で見られるのは、供養の場所として整えられた正面の様子だ。\n\n【語り継がれた話】将門の死後、平安京でさらされた首が東国へ飛び、この地に落ちたという伝承がある。観光協会の紹介でも、首が落ちたと語られる土地はここ一か所に限らない。同じ物語が別の土地にも結びついているところに、伝承を地図で比べる面白さがある。\n\n【地図で考える】同じ千代田区には、将門にゆかりのある神田明神や築土神社もある。それぞれの場所に残る説明を読み比べれば、大手町の一地点から、将門がどう記憶されてきたかをたどれる。",
+    "question": "別の土地でも同じ人物や出来事が語られている例を知っていますか？",
+    "sample": false,
+    "published": "2026-12-25",
+    "sources": [
+      "千代田区観光協会｜将門塚 https://visit-chiyoda.tokyo/app/spot/detail/65"
+    ],
+    "corrections": [],
+    "location": {
+      "name": "将門塚",
+      "area": "千代田区・大手町",
+      "lat": 35.687278,
+      "lon": 139.762722,
+      "photo": {
+        "src": "./photos/field-map/masakado-zuka.jpg",
+        "alt": "大手町の将門塚の正面",
+        "credit": "菊竹若狭",
+        "year": "2021",
+        "source": "https://commons.wikimedia.org/wiki/File:Taira_no_Masakado_Kubizuka.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    }
   }
 ]
