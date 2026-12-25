@@ -3,6 +3,7 @@
 
   const join = document.getElementById('research-auth');
   const dialog = document.getElementById('research-dialog');
+  const dialogContent = dialog.querySelector('.research-dialog-content');
   const archive = document.getElementById('items');
   const status = document.getElementById('research-auth-status');
   const authForm = document.getElementById('research-auth-form');
@@ -33,6 +34,30 @@
   let generation = 0;
   let authGeneration = 0;
 
+  let pressedBackdrop = false;
+
+  function isBackdrop(event) {
+    if (event.target !== dialog) return false;
+    const { left, top, right, bottom } = dialog.getBoundingClientRect();
+    return event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom;
+  }
+
+  function openDiscussion() {
+    pressedBackdrop = false;
+    dialog.showModal();
+    dialogContent.scrollTop = 0;
+  }
+
+  dialog.addEventListener('pointerdown', event => {
+    pressedBackdrop = event.button === 0 && isBackdrop(event);
+  });
+  dialog.addEventListener('click', event => {
+    if (pressedBackdrop && isBackdrop(event)) dialog.close();
+    pressedBackdrop = false;
+  });
+  document.getElementById('research-dialog-close').addEventListener('click', () => dialog.close());
+  document.getElementById('research-join-link').addEventListener('click', () => dialog.close());
+
   const sdk = window.supabase;
   if (!sdk) {
     const message = '研究員機能を読み込めませんでした。再読み込みしてください。';
@@ -41,10 +66,8 @@
       if (!event.target.closest('button[data-research-discuss]')) return;
       document.getElementById('research-article-title').textContent = event.target.closest('article').querySelector('h3').textContent;
       commentStatus.textContent = message;
-      dialog.showModal();
+      openDiscussion();
     });
-    document.getElementById('research-dialog-close').addEventListener('click', () => dialog.close());
-    document.getElementById('research-join-link').addEventListener('click', () => dialog.close());
     return;
   }
 
@@ -375,15 +398,13 @@
     closeReport();
     commentStatus.textContent = '';
     document.getElementById('research-article-title').textContent = article.title;
-    dialog.showModal();
+    openDiscussion();
     void loadThread();
   });
   dialog.addEventListener('close', () => {
     generation++;
     article = null;
   });
-  document.getElementById('research-dialog-close').addEventListener('click', () => dialog.close());
-  document.getElementById('research-join-link').addEventListener('click', () => dialog.close());
   document.getElementById('research-cancel-report').addEventListener('click', closeReport);
   document.getElementById('research-cancel-reply').addEventListener('click', () => {
     const previous = replyTo;
