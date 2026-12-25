@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="./research-map.css?v=1">
 <link rel="stylesheet" href="./research-pilot.css?v=2">
 <link rel="stylesheet" href="./research-home.css?v=3">
-<body><header class="site-header"><div class="brand"><img alt="研究所シンボル" src="logo.png"><div>未解界研究所<br><small>MIKAIKAI</small></div></div><nav><a href="#records">研究記録</a><a href="#field-map">未解界マップ</a><a href="#monthly-topics">今月の話題</a><a href="#research-requests">調査依頼</a><a href="#research-guide">サイト内AI</a><a href="#research-x">公式X</a><a href="#about">研究理念</a><a href="#join">研究員募集</a></nav><button type="button" id="research-theme" aria-pressed="true">ダーク表示</button></header>
+<body><header class="site-header"><div class="brand"><img alt="研究所シンボル" src="logo.png"><div>未解界研究所<br><small>MIKAIKAI</small></div></div><nav><a href="#records">研究記録</a><a href="#field-map">未解界マップ</a><a href="#monthly-topics">今月の話題</a><a href="#mystery-watch">ニュース観測所</a><a href="#research-requests">調査依頼</a><a href="#research-guide">サイト内AI</a><a href="#research-x">公式X</a><a href="#about">研究理念</a><a href="#join">研究員募集</a></nav><button type="button" id="research-theme" aria-pressed="true">ダーク表示</button></header>
 <section class="hero" aria-labelledby="home-title">
   <div class="hero-layout">
     <div class="hero-intro">
@@ -71,6 +71,15 @@
   <p>Google トレンドで、日本の12月1日〜26日の関連キーワードを確認。「うつろ舟 正体」と「ふたご座流星群 火球」が、それぞれの調査語に関連する急上昇キーワードとして表示されました。</p>
   <p><a href="https://trends.google.co.jp/trends/explore?date=2026-12-01%202026-12-26&amp;geo=JP&amp;q=%E3%81%86%E3%81%A4%E3%82%8D%E8%88%9F%2C%E7%81%AB%E7%90%83%2C%E3%81%B5%E3%81%9F%E3%81%94%E5%BA%A7%E6%B5%81%E6%98%9F%E7%BE%A4&amp;hl=ja">Google トレンドで3語を比較（日本・12月1〜26日）</a></p>
 </section>
+<section id="mystery-watch" aria-labelledby="mystery-watch-title">
+<h2 id="mystery-watch-title">未解界ニュース観測所</h2>
+<div class="panel"><p>怪異・都市伝説・未知の現象を、公開情報から探す観測窓口。登録不要です。検索先の情報は未検証であり、研究所の見解ではありません。</p>
+<div id="mystery-watch-links" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"></div>
+<p><small>外部検索はアクセス時の最新結果を表示します。サイト内の投稿自動取得は行っていません。</small></p>
+</div></section>
+<script>
+(()=>{const root=document.getElementById('mystery-watch-links');const topics=[['怪異譚・怪談','怪異譚 OR 怪談'],['怪奇現象・心霊','怪奇現象 OR 心霊現象'],['都市伝説・伝承','都市伝説 OR 民間伝承'],['UFO・未確認生物','UFO OR 未確認生物'],['不思議な写真・映像','不思議な写真 OR 謎の映像'],['未知の自然現象','謎の自然現象 OR 未解明現象']];for(const [title,q] of topics){const card=document.createElement('div');card.style.cssText='border:1px solid var(--border);background:var(--raised);padding:14px';const h=document.createElement('strong');h.textContent=title;card.append(h);const p=document.createElement('p');p.style.marginBottom='0';for(const [label,url] of [['Xの最新投稿','https://x.com/search?f=live&q='+encodeURIComponent('('+q+') lang:ja -filter:retweets')],['最新ニュース','https://news.google.com/search?hl=ja&gl=JP&ceid=JP:ja&q='+encodeURIComponent(q+' when:7d')],['リアルタイム検索','https://search.yahoo.co.jp/realtime/search?p='+encodeURIComponent(q)]]){const a=document.createElement('a');a.href=url;a.textContent=label+' ↗';a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:block;color:var(--accent);margin:5px 0';p.append(a)}card.append(p);root.append(card)}})();
+</script>
 <section id="x-topic-search" aria-labelledby="x-topic-search-title">
   <h2 id="x-topic-search-title">Xで怪異の新着を探す</h2>
   <div class="panel">
