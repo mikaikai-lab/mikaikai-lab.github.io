@@ -1,0 +1,8 @@
+
+#research-poll fieldset { border: 0; margin: 0 0 12px; padding: 0; }
+#research-poll legend { margin-bottom: 8px; }
+#research-poll fieldset label { display: block; padding: 3px 0; }
+#research-poll input[type=radio] { width: auto; margin: 0 8px 0 0; }
+#research-poll button, #research-guide button { margin: 6px 12px 6px 0; }
+#research-guide-answer { overflow-wrap: anywhere; white-space: pre-wrap; }
+#research-x-timeline { max-width: 640px; }
