@@ -100,18 +100,20 @@
       maxZoom: 18,
       attributionControl: false,
     });
+    const points = locations.map(({ location: place }) => [place.lat, place.lon]);
+    map.fitBounds(points, { padding: [30, 30], maxZoom: 15 });
     leaflet.control.attribution({ prefix: false }).addTo(map);
     const layer = leaflet.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', {
       attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル（国土地理院）</a>',
-    }).addTo(map);
+    });
     layer.on('load', () => {
       status.hidden = Boolean(canvas.querySelector('.leaflet-tile-loaded'));
       status.textContent = '背景地図を表示できませんでした。ピンや地点一覧から研究記録を開けます。';
     });
+    layer.addTo(map);
 
-    const points = locations.map((record, index) => {
+    locations.forEach((record, index) => {
       const place = record.location;
-      const coordinates = [place.lat, place.lon];
       const icon = leaflet.divIcon({
         className: 'field-map-pin',
         html: '<span aria-hidden="true">' + (index + 1) + '</span>',
@@ -119,11 +121,9 @@
         iconAnchor: [15, 15],
         popupAnchor: [0, -13],
       });
-      const marker = leaflet.marker(coordinates, { icon, title: place.name }).addTo(map);
+      const marker = leaflet.marker(points[index], { icon, title: place.name }).addTo(map);
       marker.getElement().setAttribute('aria-label', place.name);
       marker.bindPopup(() => placePopup(record), { maxWidth: 270 });
-      return coordinates;
     });
-    map.fitBounds(points, { padding: [30, 30], maxZoom: 15 });
   });
 })();
