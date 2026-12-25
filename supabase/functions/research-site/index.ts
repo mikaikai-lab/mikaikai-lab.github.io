@@ -26,7 +26,7 @@ async function rpc(name: string, args: object) {
   return response.json();
 }
 
-async function ask(question: string, member: string): Promise<Response> {
+async function ask(question: string, member: string | null): Promise<Response> {
   if (!cloudAccount || !/^[a-f0-9]{32}$/.test(cloudAccount) || !cloudToken) return reply(503, { code: 'unavailable' });
   const archiveResponse = await fetch(site + '/articles.json', { signal: AbortSignal.timeout(6500) });
   if (!archiveResponse.ok) return reply(502, { code: 'archive' });
@@ -34,7 +34,10 @@ async function ask(question: string, member: string): Promise<Response> {
   const articles = archive.filter(item => item.sample === false && /^FILE-\d{6,}$/.test(item.id))
     .map(({ id, title, summary, body }) => ({ id, title, summary, body }));
   if (!articles.length) return reply(502, { code: 'archive' });
-  if (!await rpc('research_guide_take_quota', { p_member: member })) return reply(429, { code: 'quota' });
+  const allowed = member
+    ? await rpc('research_guide_take_quota', { p_member: member })
+    : await rpc('research_guide_guest_take_quota', {});
+  if (!allowed) return reply(429, { code: 'quota' });
   const response = await fetch('https://api.cloudflare.com/client/v4/accounts/' + cloudAccount + '/ai/v1/chat/completions', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + cloudToken, 'Content-Type': 'application/json' },
@@ -92,7 +95,13 @@ Deno.serve(async (request: Request) => {
     }
     let form;
     try { form = JSON.parse(raw + decoder.decode()); } catch { return reply(400, { code: 'invalid' }); }
-    if (!form || !['poll', 'vote', 'ask'].includes(form.action)) return reply(400, { code: 'invalid' });
+    if (!form || !['poll', 'vote', 'ask', 'ask_guest'].includes(form.action)) return reply(400, { code: 'invalid' });
+    if (form.action === 'ask_guest') {
+      if (request.headers.get('origin') !== site) return reply(403, { code: 'origin' });
+      const question = typeof form.question === 'string' ? form.question.trim() : '';
+      if (question.length < 2 || question.length > 240) return reply(400, { code: 'invalid' });
+      return await ask(question, null);
+    }
     let member: string | null = null;
     if (form.authenticated === true || form.action !== 'poll') {
       const bearer = request.headers.get('authorization');
