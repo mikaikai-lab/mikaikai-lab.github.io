@@ -18,6 +18,26 @@
 }
 .research-dialog::backdrop { background: rgb(0 0 0 / 65%); }
 .research-dialog h2 { margin: .5rem 0; }
+#research-dialog[open] { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.research-dialog-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .65rem clamp(.9rem, 4vw, 1.6rem);
+  border-bottom: 1px solid #ddd;
+}
+.research-dialog-header h2 { margin: 0; padding: 0; border: 0; }
+.research-dialog-header button { flex: none; }
+.research-dialog-content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: .65rem clamp(.9rem, 4vw, 1.6rem) clamp(.9rem, 4vw, 1.6rem);
+}
+.research-share-status { margin-inline-start: .5rem; font-size: .875rem; }
+.research-share-url:not([hidden]) { display: block; margin-top: .5rem; }
 .research-dialog textarea { width: 100%; min-height: 5rem; font: inherit; border: 1px solid #aaa; padding: .6rem; }
 .research-dialog button:disabled { opacity: .65; cursor: default; }
 .research-dialog button[aria-pressed="true"] { border-color: #222; background: #222; color: #fff; }
