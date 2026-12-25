@@ -130,6 +130,43 @@
     });
   };
 
+
+  const updates = byId('research-x-posts');
+  fetch('./x-latest.json', { cache: 'no-cache' })
+    .then(response => {
+      if (!response.ok) throw new Error('x feed');
+      return response.json();
+    })
+    .then(data => {
+      if (!Array.isArray(data.posts) || !data.posts.length) return;
+      const output = document.createDocumentFragment();
+      const format = new Intl.DateTimeFormat('ja-JP', {
+        timeZone: 'Asia/Tokyo', year: 'numeric', month: 'long', day: 'numeric',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+      });
+      for (const post of data.posts.slice(0, 5)) {
+        const stamp = new Date(post.sentAt);
+        if (typeof post.text !== 'string' || !Number.isFinite(stamp.getTime())) continue;
+        const item = document.createElement('li');
+        const time = document.createElement('time');
+        time.dateTime = stamp.toISOString();
+        time.textContent = format.format(stamp) + '（日本時間）';
+        const message = document.createElement('p');
+        message.textContent = post.text.replace(/https?:\/\/[^\s]+/g, '').trim();
+        item.append(time, message);
+        const archive = post.text.match(/https:\/\/mikaikai-lab\.github\.io\/(?:(?:#[\w-]+))?/);
+        if (archive) {
+          const link = document.createElement('a');
+          link.href = archive[0];
+          link.textContent = '関連ページを開く';
+          item.append(link);
+        }
+        output.append(item);
+      }
+      if (output.childNodes.length) updates.replaceChildren(output);
+    })
+    .catch(() => {});
+
   const timeline = byId('research-x-timeline');
   const loadTimeline = () => {
     const script = document.createElement('script');

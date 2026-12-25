@@ -6,3 +6,7 @@
 #research-poll button, #research-guide button { margin: 6px 12px 6px 0; }
 #research-guide-answer { overflow-wrap: anywhere; white-space: pre-wrap; }
 #research-x-timeline { max-width: 640px; }
+#research-x-posts { margin: 0 0 14px; padding: 0; list-style: none; }
+#research-x-posts li { border-top: 1px solid #ddd; padding: 12px 0; }
+#research-x-posts time { color: #555; font-size: .85rem; }
+#research-x-posts p { margin: 4px 0; white-space: pre-line; overflow-wrap: anywhere; }
