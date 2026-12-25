@@ -1,0 +1,50 @@
+{
+  "checked_at": "2026-12-26",
+  "items": [
+    {
+      "id": "mononoke-2026-11",
+      "category": "展示・資料",
+      "date": "2026-11-13",
+      "date_label": "11月13日〜2027年3月9日",
+      "title": "木彫の妖怪たちが並ぶ、三次もののけミュージアム",
+      "summary": "妖怪を題材にした遊び道具や木彫像を紹介する企画展。妖怪が恐れられるだけでなく、遊びや生活にも入り込んできたことを知る手がかりになります。12月26日〜1月1日は年末年始休館。",
+      "source": "三次もののけミュージアム",
+      "url": "https://www.miyoshi-mononoke.jp/exhibition/",
+      "record": "FILE-000004"
+    },
+    {
+      "id": "geminid-2026-12-17",
+      "category": "観測・科学",
+      "date": "2026-12-17",
+      "date_label": "12月17日・解析報告",
+      "title": "関東の夜空を照らした大火球を解析",
+      "summary": "12月15日に各地で撮影された光について、日本大学の研究室が流星の軌道を解析。隕石が地上に到達した可能性は低いとしています。",
+      "source": "日本大学理工学部 阿部研究室",
+      "url": "https://aero.cst.nihon-u.ac.jp/abe-s/2026/12/17/geminid-fireball-2026-asahi/",
+      "record": "FILE-000018"
+    },
+    {
+      "id": "kuki-2026-12-11",
+      "category": "伝承・歴史",
+      "date": "2026-12-11",
+      "date_label": "12月11日・公式ページ更新",
+      "title": "江戸時代の古文書から、うつろ舟の謎を考える",
+      "summary": "久喜市の郷土資料館が岡田家文書の特別展を紹介。江戸期の地域資料から伝承がどう記録されたかをたどる機会です。",
+      "source": "久喜市",
+      "url": "https://www.city.kuki.lg.jp/miryoku/rekishi_bunkazai/kyodo/1002303/1013118.html",
+      "record": "FILE-000017"
+    },
+    {
+      "id": "uketsu-2026-10-23",
+      "category": "展示・資料",
+      "date": "2026-10-23",
+      "date_label": "10月23日〜2027年1月17日",
+      "title": "品川・天王洲で「変な世界」の展覧会",
+      "summary": "作家・雨穴の不思議な世界を体験する企画展が開催中。創作・展示として楽しむ情報で、怪異の実在を証明するものではありません。",
+      "source": "雨穴の変な世界展。公式サイト",
+      "url": "https://uketsu.jp/museum/",
+      "record": null
+    }
+  ]
+}
+
