@@ -1,6 +1,17 @@
 {
-  "checked_at": "2026-12-27",
+  "checked_at": "2026-12-30",
   "items": [
+    {
+      "id": "dazaifu-onisube-2027-01-07",
+      "category": "伝承・歴史",
+      "date": "2027-01-07",
+      "date_label": "2027年1月7日夜・開催予定",
+      "title": "煙で鬼を追い出す、太宰府の「鬼すべ神事」",
+      "summary": "太宰府天満宮で、一年の災いを払い福を願う火の神事が行われます。鬼を追う役が大うちわで堂内に煙を送り、鬼を守る役は板壁を破って煙を逃がします。点火は21時ごろの予定です。",
+      "source": "太宰府観光協会",
+      "url": "https://dazaifu.org/events/event5693/",
+      "record": null
+    },
     {
       "id": "quadrantids-2027-01-04",
       "category": "観測・科学",
@@ -21,6 +32,17 @@
       "summary": "大晦日に狐が集まって王子稲荷神社に詣でたという言い伝えをもとにした年越し行事。狐の面や化粧をした一行は元日午前0時に装束稲荷前を出発する予定です。一般参列の受付は終了しています。",
       "source": "王子 狐の行列 実行委員会",
       "url": "https://kitsune.tokyo-oji.jp/archives/137/",
+      "record": null
+    },
+    {
+      "id": "oga-namahage-2026-12-31",
+      "category": "伝承・歴史",
+      "date": "2026-12-31",
+      "date_label": "2026年12月31日・開催予定",
+      "title": "大晦日、秋田・男鹿の街をナマハゲが練り歩く",
+      "summary": "男鹿市は、大晦日の伝統を受け継ぐ取り組みとして、市職員によるナマハゲの練り歩きを予定しています。13時ごろに市役所脇を出発し、男鹿駅周辺広場では太鼓の演奏や餅まきも行われます。",
+      "source": "男鹿市",
+      "url": "https://www.city.oga.akita.jp/soshik/somuka/somu/3874.html",
       "record": null
     },
     {
