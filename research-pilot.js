@@ -221,6 +221,26 @@
     });
   };
 
+  function relatedPage(text) {
+    let fallback = '';
+    // Examine whole URLs so an external link's query cannot supply a site link.
+    for (const [raw] of text.matchAll(/https?:\/\/[^\s<>"'「」『』【】（）、。！？…]+/gi)) {
+      let url;
+      try { url = new URL(raw.replace(/[.,;:!?)\]}]+$/, '')); }
+      catch { continue; }
+      if (url.origin !== 'https://mikaikai-lab.github.io' || url.username || url.password) continue;
+      if (/^\/records\/FILE-\d{6}\/?$/.test(url.pathname)) {
+        if (!url.pathname.endsWith('/')) url.pathname += '/';
+        return url.href;
+      }
+      if (url.pathname !== '/') continue;
+      if (/^#(?:FILE-\d{6}|research-requests)$/.test(url.hash)) return url.href;
+      // Keep existing section and home links when there is no specific destination.
+      if (!fallback && (!url.hash || /^#[\w-]+$/.test(url.hash))) fallback = url.href;
+    }
+    return fallback;
+  }
+
   const updates = byId('research-x-posts');
   fetch('./x-latest.json', { cache: 'no-cache' })
     .then(response => {
@@ -244,10 +264,10 @@
         const message = document.createElement('p');
         message.textContent = post.text.replace(/https?:\/\/[^\s]+/g, '').trim();
         item.append(time, message);
-        const archive = post.text.match(/https:\/\/mikaikai-lab\.github\.io\/(?:(?:#[\w-]+))?/);
+        const archive = relatedPage(post.text);
         if (archive) {
           const link = document.createElement('a');
-          link.href = archive[0];
+          link.href = archive;
           link.textContent = '関連ページを開く';
           item.append(link);
         }

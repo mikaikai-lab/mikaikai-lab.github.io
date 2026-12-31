@@ -76,6 +76,7 @@
   const db = sdk.createClient(projectUrl, publicKey, {
     auth: { detectSessionInUrl: true, flowType: 'pkce' },
   });
+  window.startRouteBallot?.(db);
   window.startResearchPilot?.(db, projectUrl, publicKey);
 
   function element(tag, text, className) {

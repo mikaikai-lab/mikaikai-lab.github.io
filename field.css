@@ -1,0 +1,56 @@
+/* Field notes use the home page colour tokens, including its light theme. */
+.field{--gold:#edc591;margin:1.3rem 0 2.5rem;min-width:0;overflow-wrap:anywhere}
+:root[data-theme=light] .field{--gold:#804420}
+.field a,.field-cta,.portal-link{color:var(--accent);text-underline-offset:.2em}
+.field-kicker,.field-title small,.field-label{color:var(--accent);font:600 .78rem/1.6 ui-monospace,monospace;letter-spacing:.1em}
+.field-cta{display:inline-block;margin-top:.65rem;font-weight:700}
+.field-title,.field-actions{display:flex;flex-wrap:wrap;gap:.55rem 1rem;align-items:center}
+.field-title{justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:.55rem}
+.field .field-title h2{border:0;padding:0;margin:0;letter-spacing:.08em}
+.field-intro{max-width:58em;color:var(--muted);font-size:.92rem}
+.field-stats,.field-bar,#route-set{display:grid;gap:.6rem;grid-template-columns:repeat(4,minmax(0,1fr))}
+.field-stats div{border-left:2px solid var(--gold);padding:.25em .8em;background:var(--surface)}
+.field-stats strong{font:500 1.85rem/1.2 Georgia,serif;color:var(--gold);margin-right:.4rem}
+.field-stats small{display:block}
+.field-bar{margin:1rem 0;grid-template-columns:1.6fr repeat(5,minmax(0,1fr))}
+.field label{font-size:.82rem;color:var(--muted)}
+.field select,.field input{display:block;width:100%;height:2.9rem;padding:.4rem;border:1px solid var(--border);font-size:1rem;min-width:0;border-radius:.2rem}
+.field button{font-size:.93rem;padding:.45em .8em;min-height:42px;line-height:1.55}
+.field-actions.field{margin:0}
+.field button[aria-pressed=true],.field button.selected{color:var(--accent-ink);background:var(--accent)}
+.field-pages{display:grid;grid-template-columns:minmax(14rem,1fr) minmax(0,2.2fr);gap:1rem;align-items:start;margin-bottom:1rem}
+#field-list{max-height:33rem;overflow:auto;display:grid;gap:.38rem;padding:3px}
+#field-list button{display:block;width:100%}
+#field-list small{display:block;color:inherit;opacity:.87}
+#field-more{width:100%;text-align:center;margin-top:.6em}
+#field-detail{background:radial-gradient(ellipse at top right,var(--raised),transparent 75%),var(--surface);border:1px solid var(--border);padding:clamp(1rem,3vw,2rem);scroll-margin:2rem}
+#field-detail h3{font:600 clamp(1.35rem,3vw,1.85rem)/1.55 "Yu Mincho",serif;margin:.35rem 0}
+.field blockquote{white-space:pre-line;color:var(--text);font:500 1.05rem/1.85 "Yu Mincho",serif;margin:.4rem 0 1rem;padding:.45rem .9rem;border-left:2px solid var(--gold)}
+.field .reading{border-top:1px solid var(--border);padding:.8rem 0}
+.field .reading strong{color:var(--gold)}
+.field details{margin:1rem 0}
+.field summary{font-weight:600;cursor:pointer;color:var(--accent)}
+#hex-grid{display:grid;gap:.35rem;grid-template-columns:repeat(8,minmax(0,1fr));margin:1rem 0}
+#hex-grid button{font-size:.9rem;text-align:center;padding:.5rem .1rem}
+#hex-grid small{display:block;color:inherit}
+#hex-grid .empty{background:var(--field);color:var(--muted);border-style:dashed}
+#journal-notes,#route-set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+#route-set{grid-template-columns:repeat(3,minmax(0,1fr))}
+#journal-notes>div,#route-set>div{padding:1.2rem;background:var(--surface);border-top:2px solid var(--accent)}
+#journal-notes h3{margin:.35rem 0}
+#route-set button{display:block;margin-top:.6rem;width:100%}
+#lab-scope{margin:1rem 0}#lab-register li{margin:.65rem 0}
+#field-map-places{max-height:32rem;overflow:auto}
+#field-map-places .plain-place{grid-template-columns:auto 1fr}
+.plain-place>b{padding:.15em .5em;color:var(--accent);background:var(--raised);font-size:.85rem}
+#map-feedback,#field-count{color:var(--muted);font-size:.9rem}
+#field-map .leaflet-popup-content a{color:var(--accent)}
+#items details p{white-space:pre-line}
+@media(max-width:920px){.field-bar{grid-template-columns:repeat(3,minmax(0,1fr))}#hex-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:700px){
+ .field-pages,#journal-notes,#route-set{grid-template-columns:minmax(0,1fr)}
+ #field-list{max-height:13rem}.field-stats,.field-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #hex-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.field-stats strong{font-size:1.5rem}
+ .site-header nav{max-width:100%;font-size:.9rem}
+ #field-detail{scroll-margin:1rem}
+}
