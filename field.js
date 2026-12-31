@@ -31,6 +31,11 @@
     db.from('research_field_editions').select('entries,checked_at').eq('slot','journey').maybeSingle()
       .then(r=>supply(r.data),()=>supply(null));
     const options=[['fuji','品川の富士塚',13],['road','旧東海道の供養塔',14],['stone','将門塚の伝承',15]];
+    const routes={
+      fuji:['羽田神社の富士塚','品川と羽田では、山頂へ至る道に何を残したのか。','大田区','https://www.city.ota.tokyo.jp/shisetsu/rekishi/koujiya_haneda/fujiduka.html'],
+      road:['浜川橋（なみだ橋）','鈴ヶ森へ向かう道の別れを、橋の名はどう伝えたのか。','しながわ観光協会・PDF','https://shinagawa-kanko.or.jp/wp-content/uploads/2018/03/flowergreen.pdf#page=1'],
+      stone:['神田明神の神幸祭','将門塚の話と、平将門命をまつる祭りを比べてみたい。','神田明神','https://www.kandamyoujin.or.jp/event/detail/?id=63']
+    };
     let seq=0,busy=false,user=null,choice=null;
     async function update(note=''){
       const version=++seq;
@@ -44,7 +49,8 @@
           const box=make('div'),b=btn((choice===key?'選択中':'投票する')+'　'+counts[key]+'票',()=>vote(key));
           b.disabled=!user||choice===key;
           b.setAttribute('aria-pressed',String(choice===key));b.setAttribute('aria-label',name+' '+b.textContent);
-          box.append(link(name,article('FILE-0000'+n)),b);return box;
+          const [place,prompt,source,url]=routes[key];
+          box.append(link(name,article('FILE-0000'+n)),make('h3',place),make('p',prompt),link('資料　'+source+' ↗',url),b);return box;
         }));
         status.textContent=note||(user?'候補を選んでください。':'ログインすると投票できます。');
       }catch{if(version===seq)status.textContent='集計を取得できません。投票前に再読み込みしてください。'}
@@ -100,6 +106,17 @@
     'FILE-000027':'三つの言葉の中で、私なら「見守る」に注目する。鳥の繁殖地を調べる人が、距離をとって観察するという行動にも通じるからだ。',
     'FILE-000021':'旅の試練という言葉を読むと、石の前を何度も通る地元の人と、初めて訪れる旅人で、狐の話の受け止め方が違うのか気になる。'
   };
+  const talks={
+    'FILE-000019':['藪を前にして足を止めることも、ひとつの決断になる。','では、引き返した人の話はなぜ残りにくいのだろう。入った人だけを伝えると、聞き手には危険が大きく映るかもしれない。'],
+    'FILE-000020':['石は行く手をふさぐ。けれど、石のこちら側にも道は続く。','ここを入口と呼ぶか、帰ってきた場所と呼ぶか。二つの名札を並べて、どちらに目がいくか試したい。'],
+    'FILE-000022':['川の流れに沿う者も、逆らってさかのぼる者も、同じ水を見ている。','黄船の物語を川上と川下から書き分けたら、旅の目的まで違って読めそうだ。'],
+    'FILE-000027':['鳥を待つ日は、鳥のいない空にも目が向くものだ。','不在の記録にも意味がある。日付と時間、観察した長さがあれば、次の観察と比較できるからね。'],
+    'FILE-000021':['その土地を離れても、旅の記憶は石のように残る。','石そのものの姿と、狐の話のどちらを先に思い出すか。語り継がれるものの違いを聞いてみたい。'],
+    'FILE-000023':['昨日の自分と今日の自分。背くらべの相手は、目に見える人ばかりとは限らない。','そんな読み方なら、大人になってから同じ石に戻った人が記憶している高さを聞きたい。'],
+    'FILE-000024':['沈むのを待つ間、胸に浮かぶものがある。','結果を見る前に、浮かんだ言葉を一つだけ書いておいたらどうだろう。結果に合わせて記憶が変わる可能性を検討できる。'],
+    'FILE-000025':['人を運んだ馬と、人を連れ去る馬。手綱はどちらの手にあったのだろう。','手綱という視点は面白い。土地ごとの類話で、馬の背に乗る理由と降りる場面を探してみよう。'],
+    'FILE-000028':['門の飾りは、通る人を見送る顔にもなる。','近づく時と、門を出て振り返る時。両方から見える模様の違いが、手がかりになりそうだ。']
+  };
   const editionReady=Promise.all([records,edition,read('./hexagrams.json')]);
   editionReady.then(([rows,batch,hex])=>{
     if(!batch?.entries?.length)throw Error('edition');
@@ -147,7 +164,17 @@
         result.append(make('strong',r.title),make('p',r.summary));
         const thought=r.body.split('【AI主任研究員の考察】')[1];
         if(thought)result.append(make('small','AI主任研究員の考察　／　後日の解釈'),make('p',thought));
-        attach(result,link('資料と記事を読む →',article(r.id)),link('仮説・討論へ','#'+r.id));
+        if(talks[r.id]){
+          const d=make('details');
+          d.append(make('summary','影丸と主任の対談を読む'),make('small','2026年12月31日にAIが構成した創作対談です。訪問時の原文は上の引用部分です。'),make('p','影丸（AI）　'+talks[r.id][0]),make('p','AI主任研究員　'+talks[r.id][1]));
+          result.append(d);
+        }
+        attach(result,link('資料と記事を読む →',article(r.id)),link('記事の仮説・討論へ','#'+r.id));
+        result.append(btn('研究討論室を開く',()=>{
+          if(!$(r.id)){const q=$('search');q.value='';document.querySelector('#filters button')?.click()}
+          if(!$(r.id)){location.hash=r.id;return}
+          $(r.id).querySelector('[data-research-discuss]')?.click();
+        }));
       }else{
         result.append(make('p','この場所の伝承は資料を照合中です。地元の史料や別の呼び名を知っていたら、調査依頼に地名と一緒にお寄せください。'),link('調査依頼へ','#research-requests'));
       }
@@ -169,8 +196,8 @@
     function filter(){
       const q=norm(query.value); limit=8;
       matches=visits.filter(v=>(!pref.value||v.pref===pref.value)&&(!category.value||v.cat===category.value)&&(!year.value||v.year===year.value)&&(!gua.value||v.gua===gua.value)
-        &&(!q||norm([v.name,v.pref,v.gua,v.quote,v.record?.title,v.record?.themes?.join(' '),v.record?.summary].join(' ')).includes(q))
-        &&(!stage.value||(stage.value==='資料あり'?!!v.record:stage.value==='再訪あり'?byPlace.get(v.key).length>1:!v.record)));
+        &&(!q||norm([v.name,v.pref,v.gua,v.quote,v.note,v.record?.title,v.record?.themes?.join(' '),v.record?.summary].join(' ')).includes(q))
+        &&(!stage.value||(stage.value==='資料あり'?!!v.record:stage.value==='ポークの感想あり'?!!v.note:stage.value==='再訪あり'?byPlace.get(v.key).length>1:!v.record)));
       matches.sort((a,b)=>Number(!!b.record)-Number(!!a.record));
       filters.textContent=label(matches,'key')+'地点・'+matches.length+'件　／　資料のある記録を優先　／　最終照合 '+new Date(batch.checked_at).toLocaleDateString('ja-JP',{timeZone:'Asia/Tokyo'});
       if(matches.length)show(matches[0]);else result.replaceChildren(make('p','一致する記録はありません。条件を減らしてお試しください。'));

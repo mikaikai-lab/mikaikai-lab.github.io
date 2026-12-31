@@ -79,7 +79,7 @@
   <label>分類<select id="field-cat"><option value="">全分類</option></select></label>
   <label>訪問年<select id="field-year"><option value="">すべて</option></select></label>
   <label>本卦<select id="field-gua"><option value="">すべて</option></select></label>
-  <label>調査状況<select id="field-stage"><option value="">すべて</option><option>資料あり</option><option>資料調査待ち</option><option>再訪あり</option></select></label></div>
+  <label>調査状況<select id="field-stage"><option value="">すべて</option><option>資料あり</option><option>資料調査待ち</option><option>再訪あり</option><option>ポークの感想あり</option></select></label></div>
   <div class="field-actions"><button id="field-reset">条件を解除</button><button id="field-random">偶然の一か所</button><a href="#field-map">地図で見る</a><a href="#route-ballot">次の調査に投票</a></div>
   <p id="field-count" role="status"></p>
   <div class="field-pages"><div><div id="field-list"></div><button id="field-more" hidden>続きを表示</button></div>
@@ -115,7 +115,7 @@
   </div>
 </section>
 <section class="field" id="route-ballot"><h2>次の現地調査、どの謎を深掘りする？</h2>
- <p>外配信の調査候補を選ぶ常設投票です。公開済みの資料で予習できます。訪問日時や予定経路は公開しません。</p>
+ <p>外配信で深掘りするテーマを選ぶ常設投票です。これまでの記事と、次に調べたい場所を組み合わせました。訪問日時や予定経路は公開しません。</p>
  <div id="route-set"><a href="./records/FILE-000013/">品川の富士塚</a>　<a href="./records/FILE-000014/">旧東海道の供養塔</a>　<a href="./records/FILE-000015/">将門塚の伝承</a></div>
  <p id="route-status" role="status">集計を読み込み中…</p><a href="#join">研究員登録・ログイン</a>　<small>1人1票・変更可。研究テーマの投票とは別集計です。</small></section>
 <section id="first-case" style="scroll-margin-top:7rem"><h2>初めての調査 / 夜の三択</h2>
@@ -329,7 +329,7 @@ const archiveReady = fetch('./articles.json', { cache: 'no-cache' })
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous" defer></script>
 <script src="./research-pilot.js?v=20" defer></script>
 <script src="./research-discovery.js?v=1" defer></script>
-<script src="./field.js?v=20" defer></script>
+<script src="./field.js?v=21" defer></script>
 <script src="./discussion.js?v=20" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
 <script src="./research-map.js?v=20" defer></script>

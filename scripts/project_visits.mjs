@@ -7,6 +7,14 @@ const data=JSON.parse(readFileSync(0,'utf8'));
 const dayLimit=Date.now()-7*86400000;
 const clean=s=>s.normalize('NFKC').replace(/[\s・]/g,'').replace(/嶋/g,'島');
 const risky=/[<>@]|https?:|[0-9]{5,}|自宅|最寄り|通学|学校|職場|住所|連絡先|部屋番号|電話|病院|個人宅|非公開|掲載不可|立入禁止/iu;
+// Only pre-reviewed lines in public impressions. Edits withdraw the line automatically.
+const reviewed=new Set([
+  "00183eebfb8bd423e2eb664d0c2fb38c0b1388ec6711979fa91048fb40d0861f",
+  "0bfa90a24574fea545b1143c7c6ec297c78b494e9d7e8103a0fd7502ba517d2b",
+  "9b5c57e5e0df5cad6771e00f7751cb91d93460fc8fd735451f7ac1c49037ebeb",
+  "eaa98b3f3a7fb1d156f8e41873dcf0b669d413e314d066e1bc69a32e996c8750",
+  "dbe6bc46552415c3a6b994de3d73b2577d694a360ebd980ffdf58cbb8cfe1a74"
+]);
 const out=new Map();
 const prefs='北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split(' ');
 function category(s){
@@ -48,6 +56,8 @@ for(const r of data){
   const v={id,name,pref,cat,day,gua,quote};
   if(blocks.length===1&&hex.includes(r.之卦))v.change=r.之卦;
   const video=r.動画URL?.match(/^https:\/\/(?:youtu\.be\/|(?:www\.)?youtube\.com\/(?:watch\?v=|shorts\/|live\/))([\w-]{11})(?:[?&].*)?$/);
+  const line=lines.slice(j).find(t=>t&&!risky.test(t)&&reviewed.has(createHash('sha256').update([pref,name,day,t].join('|')).digest('hex')));
+  if(line)v.note=line;
   if(video)v.video=video[1];
   if(out.has(id)&&JSON.stringify(out.get(id))!==JSON.stringify(v))throw Error('conflicting visit');
   out.set(id,v);
