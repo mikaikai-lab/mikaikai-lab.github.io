@@ -146,6 +146,7 @@
   async function refreshMember(session) {
     const current = ++authGeneration;
     member = session?.user ?? null;
+    window.nightLab?.auth(db, recovering ? null : member?.id);
     profile = null;
     moderator = false;
     authForm.hidden = Boolean(member) || recovering;

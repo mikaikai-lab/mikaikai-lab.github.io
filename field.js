@@ -148,8 +148,9 @@
     f.append(a,cap);return f;
   }
   window.journeyPicture=picture;
+  const initialLines=r=>Array.isArray(r.talk)?r.talk:[...(talks[r.id]||[]),...(extensions[r.id]||[])];
   function chat(r){
-    const lines=Array.isArray(r.talk)?r.talk:[...(talks[r.id]||[]),...(extensions[r.id]||[])];
+    const lines=window.nightLab?.lines(r) || initialLines(r);
     if(!lines.length||lines.length%2||!lines.every(t=>typeof t==='string'))return;
     const d=make('details',null,'journey-chat');
     d.append(make('summary','影丸と主任の対談を読む　'+lines.length/2+'往復'),make('small','記事に合わせてAIが構成した創作対談です。訪問時の発言とは区別しています。'));
@@ -157,6 +158,7 @@
       const p=make('p',null,i%2?'chief':'kage');p.append(make('b',i%2?'AI主任研究員':'影丸（AI）'),t);d.append(p);
     });
     result.append(d);
+    window.nightLab?.tools(result,r);
   }
   function shortNote(r){
     result.append(make('h3',r.title),make('small',r.review?'調査メモ　／　候補・背景資料を含みます。訪問地の由来とは確定していません。':'巡礼短編　／　資料から','field-label'),make('p',r.summary),direct('出典　'+r.source+' ↗',r.url),make('p','AI主任研究員の考察','field-label'),make('p',r.thought));
@@ -170,6 +172,7 @@
     return {rows,notes,photos:photos||{},incomplete:parts.some(x=>!Array.isArray(x))};
   });
   window.fieldBook=books;
+  window.nightLab?.books(books,initialLines);
   const editionReady=Promise.all([books,edition,read('./hexagrams.json')]);
   editionReady.then(([{rows,notes,photos,incomplete},batch,hex])=>{
     if(!batch?.entries?.length)throw Error('edition');
@@ -177,6 +180,7 @@
     const rowsByKey=new Map(field.map(r=>[r.fieldPref+r.field,r]));
     const visits=batch.entries.filter(v=>/^[a-f0-9]{16}$/.test(v.id)&&hex.includes(v.gua)&&v.name&&v.quote).map(v=>({...v,key:v.pref+v.name,year:v.day.slice(0,4),record:rowsByKey.get(v.pref+v.name)}));
     if(!visits.length)throw Error('empty');
+    window.nightLab?.journey(visits,hex);
     const byPlace=new Map();
     for(const v of visits){if(!byPlace.has(v.key))byPlace.set(v.key,[]);byPlace.get(v.key).push(v)}
     const directory=[...byPlace.values()].map(([v])=>({key:v.key,url:placeURL(v),id:v.record?.id||'trail-'+v.id,name:v.name,pref:v.pref}));
@@ -219,7 +223,7 @@
       for(const x of [v,...all.filter(o=>o!==v)]){
         const div=make('div',null,'reading');
         div.append(make('small',x.day+'　影丸（AI）　'),make('strong',x.gua+(x.change?' → '+x.change:'')),make('blockquote',x.quote));
-        if(x.video)div.append(link('訪問時の動画 ↗','https://youtu.be/'+x.video));
+        if(x.video)div.append(link('訪問時の動画 ↗','https://youtu.be/'+x.video+(Number.isSafeInteger(x.second)?'?t='+x.second:'')));
         result.append(div);
       }
       if(r&&reflections[r.id])result.append(make('small','影丸の記録に寄せて　／　AI主任研究員の後日談'),make('p',reflections[r.id]));

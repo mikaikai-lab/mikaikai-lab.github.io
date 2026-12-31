@@ -121,7 +121,7 @@
     }
     for(const {pos,items} of groups){
       const count=items.length,r=items[0],title=count===1?r.location.name:count+'件の記録';
-      const icon=L.divIcon({className:'field-map-pin '+(count>1?'cluster':r.short?'journey':'standard'),html:'<span aria-hidden="true">'+(count>1?count:r.short?'旅':'研')+'</span>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-13]});
+      const icon=L.divIcon({className:'field-map-pin '+(count>1?'cluster':r.field?'journey':'standard')+(count===1&&(r.picture||r.location.photo)?' with-photo':''),html:'<span aria-hidden="true">'+(count>1?count:r.field?'旅':'研')+'</span>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-13]});
       const m=L.marker(pos,{icon,title}).addTo(markers);
       m.getElement()?.setAttribute('aria-label',title);
       if(count===1)m.bindPopup(()=>placePopup(r),{maxWidth:270,maxHeight:250});
@@ -141,6 +141,8 @@
     const rows=records.filter(r=>{
       const image=r.picture||r.location.photo;
       if(filter==='tokyo')return image&&/^(東京都|品川区|千代田区)/.test(r.location.area);
+      if(filter==='other')return !r.field;
+      if(filter==='region')return allowedIds.includes(r.id);
       if(filter==='photos')return image;
       if(filter==='visit')return allowed?.includes(r.key);
       if(filter==='focus')return r.id===focused;
@@ -150,7 +152,7 @@
     current=rows.filter(pin);
     list.replaceChildren(...rows.map(placeCard));list.scrollTop=0;
     feedback.textContent=(filter==='visit'?'巡礼録と連動　':'')+rows.length+'件中 '+current.length+'件に位置情報あり ・ 写真 '+rows.filter(r=>r.picture||r.location.photo).length+'件'+(near?'　直線距離順（位置未確定は末尾）':'');
-    for(const [id,key] of [['all','all'],['tokyo','tokyo'],['photos','photos'],['pilgrim','visit']])$('map-'+id).setAttribute('aria-pressed',String(filter===key));
+    for(const [id,key] of [['all','all'],['tokyo','tokyo'],['photos','photos'],['other','other'],['pilgrim','visit']])$('map-'+id).setAttribute('aria-pressed',String(filter===key));
     if(!L){status.textContent='背景地図を取得できません。地点一覧から記事を開けます。';return}
     if(!map){
       canvas.hidden=false;status.hidden=true;
@@ -172,6 +174,9 @@
   $('map-photos').onclick=()=>{filter='photos';render()};
   $('map-pilgrim').disabled=true;
   window.addEventListener('field-filter',e=>{allowed=e.detail;$('map-pilgrim').disabled=false;if(filter==='visit')render()});
+  let allowedIds=[];
+  window.addEventListener('town-map',e=>{allowedIds=e.detail;filter='region';render()});
+  $('map-other').onclick=()=>{filter='other';render()};
   $('map-all').onclick=()=>{filter='all';render()};
   $('map-tokyo').onclick=()=>{filter='tokyo';render()};
   $('map-pilgrim').onclick=()=>{filter='visit';render()};

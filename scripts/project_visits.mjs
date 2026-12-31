@@ -61,7 +61,12 @@ for(const r of data){
   const video=r.動画URL?.match(/^https:\/\/(?:youtu\.be\/|(?:www\.)?youtube\.com\/(?:watch\?v=|shorts\/|live\/))([\w-]{11})(?:[?&].*)?$/);
   const line=lines.slice(j).find(t=>t&&!risky.test(t)&&reviewed.has(createHash('sha256').update([pref,name,day,t].join('|')).digest('hex')));
   if(line)v.note=line;
-  if(video)v.video=video[1];
+  if(video){
+    v.video=video[1];
+    const u=new URL(r.動画URL),t=u.searchParams.get('t')||u.searchParams.get('start')||'';
+    const m=t.match(/^(?:(\d+)h)?(?:(\d+)m)?(\d+)s?$/);
+    if(m){const s=3600*Number(m[1]||0)+60*Number(m[2]||0)+Number(m[3]);if(s>0&&s<=86400)v.second=s}
+  }
   if(out.has(id)&&JSON.stringify(out.get(id))!==JSON.stringify(v))throw Error('conflicting visit');
   out.set(id,v);
  }

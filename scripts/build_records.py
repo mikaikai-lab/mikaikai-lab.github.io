@@ -60,3 +60,5 @@ urls=[BASE,BASE+"records/"]+[href(r) for r in records]
 (ROOT/"robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: "+BASE+"sitemap.xml\n",encoding="utf-8")
 print(f"{len(records)} published records generated")
 
+# Public, stable integration surface. No member, portal or visit data.
+(ROOT/"v3-feed.json").write_text(json.dumps(dict(version=3,home=BASE,rooms={k:BASE+"#"+k for k in ["tonight","relations","my-town","kagemaru","life","radio","stories","my-lab"]},articles=[dict(id=a['id'],title=a['title'],url=href(a),date=a.get('published'),summary=a['summary']) for a in records[:10]]),ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

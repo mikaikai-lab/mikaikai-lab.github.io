@@ -1,0 +1,86 @@
+{
+  "version": 3,
+  "home": "https://mikaikai-lab.github.io/",
+  "rooms": {
+    "tonight": "https://mikaikai-lab.github.io/#tonight",
+    "relations": "https://mikaikai-lab.github.io/#relations",
+    "my-town": "https://mikaikai-lab.github.io/#my-town",
+    "kagemaru": "https://mikaikai-lab.github.io/#kagemaru",
+    "life": "https://mikaikai-lab.github.io/#life",
+    "radio": "https://mikaikai-lab.github.io/#radio",
+    "stories": "https://mikaikai-lab.github.io/#stories",
+    "my-lab": "https://mikaikai-lab.github.io/#my-lab"
+  },
+  "articles": [
+    {
+      "id": "FILE-000029",
+      "title": "三内丸山の六本柱、なぜ屋根がない？",
+      "url": "https://mikaikai-lab.github.io/records/FILE-000029/",
+      "date": "2026-12-31",
+      "summary": "柱を立てた穴から、どこまで空を描けるだろう。三内丸山遺跡の復元建物で、あえて形にしなかった部分を読む。"
+    },
+    {
+      "id": "FILE-000028",
+      "title": "竹生島の唐門から、英国の戸口のしるしへ",
+      "url": "https://mikaikai-lab.github.io/records/FILE-000028/",
+      "date": "2026-12-31",
+      "summary": "門に刻まれたものを、どこまで「守りのしるし」と読んでよいのだろう。"
+    },
+    {
+      "id": "FILE-000027",
+      "title": "蕪島を三度訪ねた人は、同じ景色を見ただろうか",
+      "url": "https://mikaikai-lab.github.io/records/FILE-000027/",
+      "date": "2026-12-31",
+      "summary": "同じ神社を訪ねても、季節が違えば頭上の音も変わる。巡礼記録とウミネコの生態を重ねて読む。"
+    },
+    {
+      "id": "FILE-000026",
+      "title": "乾いた湖を石が歩く？ デスバレーで目撃された瞬間",
+      "url": "https://mikaikai-lab.github.io/records/FILE-000026/",
+      "date": "2026-12-31",
+      "summary": "長い溝の先に岩がある。足跡のような線ができるまでには、砂漠の寒い夜が必要だった。"
+    },
+    {
+      "id": "FILE-000025",
+      "title": "道の真ん中に眠る馬と、水辺に現れる馬",
+      "url": "https://mikaikai-lab.github.io/records/FILE-000025/",
+      "date": "2026-12-31",
+      "summary": "目黒の塚とスコットランドの水馬。馬が登場する二つの土地の物語を並べてみる。"
+    },
+    {
+      "id": "FILE-000024",
+      "title": "八重垣神社の鏡の池で、待つ時間は何を変える？",
+      "url": "https://mikaikai-lab.github.io/records/FILE-000024/",
+      "date": "2026-12-31",
+      "summary": "紙の行方を見守る数分間。その間に人は誰の顔を思い浮かべるのだろう。"
+    },
+    {
+      "id": "FILE-000023",
+      "title": "義経の背丈を、なぜ石で覚えているのか",
+      "url": "https://mikaikai-lab.github.io/records/FILE-000023/",
+      "date": "2026-12-31",
+      "summary": "山道で出会う名前には、物語の一場面を呼び起こす力がある。"
+    },
+    {
+      "id": "FILE-000022",
+      "title": "貴船の山奥に、なぜ船の形の石があるのか",
+      "url": "https://mikaikai-lab.github.io/records/FILE-000022/",
+      "date": "2026-12-31",
+      "summary": "水源に近い山の神社に船の物語が残る。川の流れを逆向きにたどってみよう。"
+    },
+    {
+      "id": "FILE-000021",
+      "title": "那須の殺生石、九尾の狐はなぜ石になった？",
+      "url": "https://mikaikai-lab.github.io/records/FILE-000021/",
+      "date": "2026-12-31",
+      "summary": "退治されたあとも話が終わらない。栃木に残る狐の伝説には、旅人が出会う第二幕がある。"
+    },
+    {
+      "id": "FILE-000020",
+      "title": "黄泉比良坂で、なぜ境界を岩で閉じたのか",
+      "url": "https://mikaikai-lab.github.io/records/FILE-000020/",
+      "date": "2026-12-31",
+      "summary": "生と死の境に、動かすことのできない岩を置く。松江に残る地名と神話の接点を訪ねる。"
+    }
+  ]
+}
