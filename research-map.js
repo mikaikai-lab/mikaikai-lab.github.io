@@ -184,9 +184,38 @@
   };
   $('map-clear').onclick=()=>{request++;near=null;render()};
   window.addEventListener('pagehide',()=>{request++;near=null;list.querySelectorAll('.km').forEach(e=>e.remove())});
+  function makeGallery(files){
+    const host=$('field-gallery'),grid=$('gallery-grid'),region=$('gallery-pref'),count=$('gallery-count');
+    const works=files.filter(r=>r.picture||r.location.photo);
+    const area=r=>r.fieldPref||(/^(千代田区|品川区)/.test(r.location.area)?'東京都':r.location.area);
+    const read=r=>r.field?'#field-'+r.id:'#'+r.id;
+    const places=[...new Set(works.map(area))].sort((a,b)=>a.localeCompare(b,'ja'));
+    for(const t of places){const o=el('option',t);o.value=t;region.append(o)}
+    let items=works;
+    function showImages(){
+      items=works.filter(r=>!region.value||region.value===area(r));
+      count.textContent=items.length+'枚';
+      if(!host.open)return;
+      grid.replaceChildren(...items.map(r=>{
+        const photo=r.picture||r.location.photo;
+        const fig=window.journeyPicture(photo),a=fig.querySelector('a');
+        a.href=read(r);a.target='_self';a.className='photo-target';
+        a.append(el('strong',r.field||r.location.name),el('small',area(r)+'　／　'+r.title));
+        const img=fig.querySelector('img');
+        img.onerror=()=>{img.hidden=true;img.after(el('small','画像を読み込めません。提供者名から原典へ。'))};
+        return fig;
+      }));
+    }
+    $('gallery-random').onclick=()=>{if(items.length)location.hash=read(items[Math.floor(Math.random()*items.length)])};
+    region.addEventListener('change',showImages);
+    host.addEventListener('toggle',showImages);
+    function openGallery(){if(location.hash==='#field-gallery'){host.open=true;host.scrollIntoView({block:'start'})}}
+    count.textContent=works.length+'枚';
+    window.addEventListener('hashchange',openGallery);openGallery();
+  }
   window.fieldBook.then(({rows,notes,photos})=>{
     const files=rows.filter(r=>r.location&&pin(r)).map(r=>({...r,key:r.fieldPref+r.field,picture:photos[r.id]}));
     base=[...files,...notes.filter(n=>!files.some(x=>x.key===n.fieldPref+n.field)).map(n=>({...n,key:n.fieldPref+n.field,short:true,picture:photos[n.id],location:{...n.point,name:n.field,area:n.fieldPref+(n.point&&n.point.area!=='周辺'?' ・ '+n.point.area:'')}}))];
-    render();
+    render();makeGallery(base);
   }).catch(()=>{status.hidden=false;status.textContent='地図を読み込めませんでした。巡礼録からも地図を開けます。'});
 })();

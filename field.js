@@ -149,8 +149,8 @@
   }
   window.journeyPicture=picture;
   function chat(r){
-    const lines=r.talk||[...(talks[r.id]||[]),...(extensions[r.id]||[])];
-    if(!lines.length)return;
+    const lines=Array.isArray(r.talk)?r.talk:[...(talks[r.id]||[]),...(extensions[r.id]||[])];
+    if(!lines.length||lines.length%2||!lines.every(t=>typeof t==='string'))return;
     const d=make('details',null,'journey-chat');
     d.append(make('summary','影丸と主任の対談を読む　'+lines.length/2+'往復'),make('small','記事に合わせてAIが構成した創作対談です。訪問時の発言とは区別しています。'));
     lines.forEach((t,i)=>{
@@ -163,7 +163,7 @@
     chat(r);
     attach(result,link('この短編のリンク','#field-'+r.id),link('資料を寄せる','#research-requests'));
   }
-  const readPack=n=>read('./field-notes/'+n+'.json').catch(()=>null);
+  const readPack=n=>read('./field-notes/'+n+'.json?v=24').catch(()=>null);
   const packs=Promise.all([1,2,3,4,5].map(readPack));
   const books=Promise.all([records,packs,readPack('photos')]).then(([rows,parts,photos])=>{
     const notes=parts.filter(Array.isArray).flat().filter(x=>/^NOTE-\d{3}$/.test(x.id)&&x.field&&x.fieldPref&&/^https:\/\//.test(x.url)&&Array.isArray(x.talk));
@@ -181,7 +181,8 @@
     for(const v of visits){if(!byPlace.has(v.key))byPlace.set(v.key,[]);byPlace.get(v.key).push(v)}
     const directory=[...byPlace.values()].map(([v])=>({key:v.key,url:placeURL(v),id:v.record?.id||'trail-'+v.id,name:v.name,pref:v.pref}));
     window.dispatchEvent(new CustomEvent('field-places',{detail:directory}));
-    const kind=r=>!r?'資料調査待ち':r.review?'調査メモ':r.talk?'巡礼短編':'研究記事';
+    const isNote=r=>r?.id.startsWith('NOTE-');
+    const kind=r=>!r?'資料調査待ち':r.review?'調査メモ':isNote(r)?'巡礼短編':'研究記事';
     const byGua=g=>visits.filter(v=>v.gua===g);
     const counts=xs=>{const t=new Map();for(const x of xs)t.set(x,(t.get(x)||0)+1);return [...t.entries()].sort((a,b)=>b[1]-a[1])};
     const stats=$('field-stats');stats.className='field-stats';
@@ -223,7 +224,7 @@
       }
       if(r&&reflections[r.id])result.append(make('small','影丸の記録に寄せて　／　AI主任研究員の後日談'),make('p',reflections[r.id]));
       if(v.note)result.append(make('small','ポーク河西の記録（本人の感想）'),make('p',v.note));
-      if(r?.talk)shortNote(r);
+      if(isNote(r))shortNote(r);
       else if(r){
         result.append(make('strong',r.title),make('p',r.summary));
         const thought=r.body.split('【AI主任研究員の考察】')[1];
@@ -249,6 +250,7 @@
         for(const f of nearby.slice(0,4))attach(s,link(f.field,'#field-'+f.id));
         result.append(s);
       }
+      {const current=matches.indexOf(v);if(current>=0&&matches.length>1)more.append(btn('次の記録へ →',()=>jumpTo(matches[(current+1)%matches.length])))}
       const a=link('総合HPで'+v.pref+'の足跡を見る ↗','https://poke-kawanishi-time.jokeystork128.chatgpt.site/#map/'+encodeURIComponent(v.pref));
       a.rel='noreferrer';result.append(a);
       if(move){badge(v.id);result.focus({preventScroll:true});jump(result)}

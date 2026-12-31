@@ -75,3 +75,14 @@
 #field-map .leaflet-popup-content{overflow-wrap:anywhere}
 #field-map .field-map-place .journey-picture img{max-height:6rem}
 #field-map .field-map-place .journey-picture figcaption{line-height:1.4}
+
+#field-gallery{padding:1em;border:1px solid var(--border);scroll-margin:1.2rem}
+#field-gallery>summary{font-size:1.1rem;letter-spacing:.05em}
+#gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin-top:1.1rem}
+#gallery-grid figure{margin:0;padding:.85em;background:var(--surface);border-top:2px solid var(--gold);max-width:36rem}
+#gallery-grid img{width:100%;height:13.5rem;object-fit:contain}
+#gallery-grid .photo-target{display:block;font-family:"Yu Mincho",serif;font-size:1.15rem;line-height:1.6;text-decoration:none}
+#gallery-grid .photo-target:hover{text-decoration:underline}
+#gallery-grid .photo-target strong{display:block;padding-top:.45rem}
+#gallery-grid .photo-target small{font:400 .88rem/1.6 sans-serif;color:var(--text)}
+#gallery-grid figcaption{margin-top:.5rem;border-top:1px solid var(--border)}

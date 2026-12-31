@@ -14,7 +14,14 @@
       "その距離の縮まり方に、別院という仕組みの面白さがあるね。"
     ],
     "url": "https://tokuhain.chuo-kanko.or.jp/archive/2016/11/post-3831.html",
-    "source": "中央区観光協会特派員ブログ・月島観音"
+    "source": "中央区観光協会特派員ブログ・月島観音",
+    "point": {
+      "lat": 35.6636,
+      "lon": 139.7812,
+      "area": "月島西仲通り・月島温泉付近",
+      "via": "Mapcarta・© OpenStreetMap contributors",
+      "source": "https://mapcarta.com/ja/N6464701386"
+    }
   },
   {
     "id": "NOTE-002",
@@ -79,7 +86,14 @@
       "石の正面が向く方を見たい。かつての道の手がかりかもしれない。"
     ],
     "url": "https://komainu-world.gyonge.net/tokyo/oota/higashiyato-kitano/",
-    "source": "東谷北野神社(大田区)"
+    "source": "東谷北野神社(大田区)",
+    "point": {
+      "lat": 35.5893,
+      "lon": 139.717,
+      "area": "南馬込・北野神社周辺",
+      "via": "Mapcarta・© OpenStreetMap contributors",
+      "source": "https://mapcarta.com/ja/N2559729548"
+    }
   },
   {
     "id": "NOTE-005",

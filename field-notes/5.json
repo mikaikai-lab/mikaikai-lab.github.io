@@ -329,7 +329,14 @@
       "逆になるかもね。年代ごとに表札を掛け替える絵が浮かぶ。"
     ],
     "url": "https://www.izumo-kankou.gr.jp/484",
-    "source": "須佐神社｜出雲観光ガイド〖出雲観光協会公式ホームページ〗"
+    "source": "須佐神社｜出雲観光ガイド〖出雲観光協会公式ホームページ〗",
+    "point": {
+      "lat": 35.2346,
+      "lon": 132.737,
+      "area": "須佐神社周辺",
+      "via": "平凡社『日本歴史地名大系』／Geoshape（CC BY 4.0・概略化）",
+      "source": "https://geoshape.ex.nii.ac.jp/nrct-poi/resource/33/330000105400.html"
+    }
   },
   {
     "id": "NOTE-108",
@@ -500,6 +507,13 @@
       "まず日付と、この塔が誰を悼むために建ったかを覚えて帰りたい。"
     ],
     "url": "https://t-navi.city.taito.lg.jp/spot/1206",
-    "source": "時忘れじの塔｜体験・観光スポット｜台東区公式観光情報サイト"
+    "source": "時忘れじの塔｜体験・観光スポット｜台東区公式観光情報サイト",
+    "point": {
+      "lat": 35.7132,
+      "lon": 139.7735,
+      "area": "時忘れじの塔周辺",
+      "via": "visual.information.jp",
+      "source": "https://visual.information.jp/geography/map/pl99207/"
+    }
   }
 ]

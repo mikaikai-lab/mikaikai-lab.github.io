@@ -168,7 +168,14 @@
       "どちらを選んだか聞くだけで、一人ずつ違う後日談になる。"
     ],
     "url": "https://side254.jp/events/zeniarai-ennichi/",
-    "source": "銭洗弁財天 縁日｜2027年1月17日（日）・川越市｜side254"
+    "source": "銭洗弁財天 縁日｜2027年1月17日（日）・川越市｜side254",
+    "point": {
+      "lat": 35.9191,
+      "lon": 139.4831,
+      "area": "川越熊野神社周辺",
+      "via": "www.navitime.co.jp",
+      "source": "https://www.navitime.co.jp/poi?spot=02301-pn0000254"
+    }
   },
   {
     "id": "NOTE-055",
@@ -226,7 +233,14 @@
       "そちらは標識が頼りだ。同じ線でも成り立ちが違う。"
     ],
     "url": "https://inashi-kankoukyoukai.jp/topics/bunkuitouge_donnabasyo/",
-    "source": "分杭峠とは どんな場所？ – おいでな伊那 一般社団法人伊那市観光協会公式サイト"
+    "source": "分杭峠とは どんな場所？ – おいでな伊那 一般社団法人伊那市観光協会公式サイト",
+    "point": {
+      "lat": 35.6995,
+      "lon": 138.0671,
+      "area": "分杭峠周辺（水場の位置は非表示）",
+      "via": "Mapcarta・© OpenStreetMap contributors",
+      "source": "https://mapcarta.com/ja/N7056038167"
+    }
   },
   {
     "id": "NOTE-058",
@@ -332,7 +346,14 @@
       "三つの行き先を描くと、目撃と解釈の境目が見えるね。"
     ],
     "url": "https://www.urayasu-kankou.jp/index/1979/",
-    "source": "清瀧弁財天 | 浦安観光 公式サイト"
+    "source": "清瀧弁財天 | 浦安観光 公式サイト",
+    "point": {
+      "lat": 35.6538,
+      "lon": 139.8915,
+      "area": "清瀧弁財天周辺",
+      "via": "tutu-urayasu.yucapo.com",
+      "source": "https://tutu-urayasu.yucapo.com/2015/seiryu-benzaiten/"
+    }
   },
   {
     "id": "NOTE-063",
@@ -445,7 +466,14 @@
       "だから地図にも読み仮名を残したい。おがみ、だね。"
     ],
     "url": "https://www.ogami-jinja.jp/",
-    "source": "陸奥国八戸総鎮守　法霊山龗神社 / TOPページ"
+    "source": "陸奥国八戸総鎮守　法霊山龗神社 / TOPページ",
+    "point": {
+      "lat": 40.5149,
+      "lon": 141.4904,
+      "area": "龗神社周辺",
+      "via": "Mapcarta・© OpenStreetMap contributors",
+      "source": "https://mapcarta.com/ja/W556283343"
+    }
   },
   {
     "id": "NOTE-068",

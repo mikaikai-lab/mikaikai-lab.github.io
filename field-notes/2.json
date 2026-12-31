@@ -116,7 +116,14 @@
       "近い番号に合格の鐘があるよ。次はそちらを開こう。"
     ],
     "url": "https://www.151aweb.com/makino/keikan3.pdf#page=51",
-    "source": "川口の景観 作品リスト"
+    "source": "川口の景観 作品リスト",
+    "point": {
+      "lat": 35.814,
+      "lon": 139.7064,
+      "area": "並木・まさき神社周辺",
+      "via": "Mapcarta・© OpenStreetMap contributors",
+      "source": "https://mapcarta.com/ja/W619400943"
+    }
   },
   {
     "id": "NOTE-031",
@@ -201,7 +208,14 @@
       "石の昔の呼び名を記した人を探そう。"
     ],
     "url": "https://www.city.meguro.tokyo.jp/shougaigakushuu/bunkasports/rekishibunkazai/nanbuhimonya.html",
-    "source": "歴史を訪ねて　「碑文谷（ひもんや）」の起源を探る | 目黒区"
+    "source": "歴史を訪ねて　「碑文谷（ひもんや）」の起源を探る | 目黒区",
+    "point": {
+      "lat": 35.6175,
+      "lon": 139.6863,
+      "area": "碑文谷八幡宮周辺",
+      "via": "Mapcarta・© OpenStreetMap contributors",
+      "source": "https://mapcarta.com/ja/N6270726615"
+    }
   },
   {
     "id": "NOTE-036",
@@ -382,7 +396,14 @@
       "鎮魂殿という名前を、耳から読み直した気がする。"
     ],
     "url": "https://www.tenkawa-jinja.or.jp/map",
-    "source": "境内について | 大峯本宮天河大辨財天社"
+    "source": "境内について | 大峯本宮天河大辨財天社",
+    "point": {
+      "lat": 34.2233,
+      "lon": 135.8416,
+      "area": "天河大辨財天社周辺（代表点）",
+      "via": "mapfan.com",
+      "source": "https://mapfan.com/spots/SAYC%2CJ%2CBX4KE"
+    }
   },
   {
     "id": "NOTE-045",
