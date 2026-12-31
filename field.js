@@ -117,15 +117,71 @@
     'FILE-000025':['人を運んだ馬と、人を連れ去る馬。手綱はどちらの手にあったのだろう。','手綱という視点は面白い。土地ごとの類話で、馬の背に乗る理由と降りる場面を探してみよう。'],
     'FILE-000028':['門の飾りは、通る人を見送る顔にもなる。','近づく時と、門を出て振り返る時。両方から見える模様の違いが、手がかりになりそうだ。']
   };
-  const editionReady=Promise.all([records,edition,read('./hexagrams.json')]);
-  editionReady.then(([rows,batch,hex])=>{
+  const extensions={
+    'FILE-000019':['引き返した話は「今日も無事」で終わってしまう。','そうか。その一言も集めれば、どこで足が止まったか見えてくる。','足を止めた目印は何だろう。声か、柵か、木陰の色か。','昔の図と今の公道からの眺めを比べたい。境を守る人の話も残せたらいいね。'],
+    'FILE-000020':['私なら帰り道だ。石を置く手はこちら側にあるからな。','なるほど。石の向こうを想像するばかりで、置いた人の向きを忘れていた。','振り返れば、石は背中を守るものにもなる。','行きと帰りで一枚ずつ絵を描こう。同じ岩でも、話の終わり方が変わりそうだ。'],
+    'FILE-000021':['小さな石を見ても、狐が大きく思える日がある。','先に物語を読んだ日かな。割れる前と後の写真でも印象は変わるよ。','割れ目を見た人は、そこから先の物語も作りそうだ。','そこに注目しよう。古い伝承と新しく語られた続きを、発表された順に並べたい。'],
+    'FILE-000022':['舟の中にいれば行き先を見る。岸にいれば、どこから来たのかを考える。','同じ黄船が到着のしるしにも、旅の途中にもなるのか。','そなたはどちらに立つ？','最初は岸かな。川音を聞いてから二度目は舟に乗る人の立場で読みたい。再訪の記録が二つあるのもいいね。'],
+    'FILE-000023':['幼い頃に高く見えた石が、今日は低く感じられるかもしれぬ。','その人の目の高さが変わったんだ。体が育つと風景まで動くね。','では大人が膝を折れば、昔に戻れるか。','見える高さは戻る。でも次に何があるかはもう知っている。初めて来た人にも同じ景色を聞こう。'],
+    'FILE-000024':['紙に記す間に、もう沈んでしまったら？','それは困った。池を見る前に、今の気分を残す方がよさそうだ。','待つ間、誰と顔を見合わせたかも忘れたくない。','結果より先に思い出すのは案外そこかも。同じ時間を待った二人の感想も読みたいな。'],
+    'FILE-000025':['降りた後に馬へ名をつける人もいそうだ。','面白いね。馬に名があれば、その後どこへ行ったかまで語りたくなる。','名のない馬なら、明日は別の村に現れるかもしれない。','次に磨墨塚の話を開こう。色までわかる馬と比べると、物語の動き方が見えてくるかも。'],
+    'FILE-000027':['待っている間、こちらも鳥から見られているかもしれぬ。','その可能性を考えると観察する距離が大事になるね。','近づかずに残せるものは何だろう。','同じ場所から空の広さごと写そう。海と町と鳥がどんな距離で暮らしているかも見えるから。'],
+    'FILE-000028':['舟から最初に見える顔もあるだろう。','島だからこその三つ目の視点だね。遠くからは装飾の細部より輪郭が先に見える。','近づくたび、見えるものが一つずつ増える。','なら図録も遠景から始めよう。最後に細部の写真を置けば、島に着く順番を追体験できる。']
+  };
+  function direct(label,url){
+    const a=link(label,url);a.target='_blank';a.rel='noopener noreferrer';return a;
+  }
+  function placeURL(v){
+    const a='https://www.google.com/maps/',k=v.mapKey;
+    if(/^cid:[1-9]\d{0,19}$/.test(k)&&BigInt(k.slice(4))<=18446744073709551615n)return 'https://www.google.com/maps?cid='+k.slice(4);
+    const q=new URLSearchParams({api:'1',query:v.pref+' '+v.name});
+    if(/^ChI[\w-]{14,120}$/.test(k))q.set('query_place_id',k);
+    return a+'search/?'+q;
+  }
+  function picture(p){
+    const f=make('figure',null,'journey-picture'),a=direct('',p.source),img=make('img');
+    img.loading='lazy';img.decoding='async';img.alt=p.alt;img.referrerPolicy='no-referrer';
+    img.onerror=()=>{img.hidden=true;a.textContent='写真を提供元で開く ↗'};
+    img.src=p.src;a.append(img);
+    const cap=make('figcaption',p.alt+'　／　資料写真 ');
+    cap.append(direct(p.credit,p.source),' ・ ',direct(p.license,p.licenseUrl));
+    f.append(a,cap);return f;
+  }
+  window.journeyPicture=picture;
+  function chat(r){
+    const lines=r.talk||[...(talks[r.id]||[]),...(extensions[r.id]||[])];
+    if(!lines.length)return;
+    const d=make('details',null,'journey-chat');
+    d.append(make('summary','影丸と主任の対談を読む　'+lines.length/2+'往復'),make('small','記事に合わせてAIが構成した創作対談です。訪問時の発言とは区別しています。'));
+    lines.forEach((t,i)=>{
+      const p=make('p',null,i%2?'chief':'kage');p.append(make('b',i%2?'AI主任研究員':'影丸（AI）'),t);d.append(p);
+    });
+    result.append(d);
+  }
+  function shortNote(r){
+    result.append(make('h3',r.title),make('small',r.review?'調査メモ　／　候補・背景資料を含みます。訪問地の由来とは確定していません。':'巡礼短編　／　資料から','field-label'),make('p',r.summary),direct('出典　'+r.source+' ↗',r.url),make('p','AI主任研究員の考察','field-label'),make('p',r.thought));
+    chat(r);
+    attach(result,link('この短編のリンク','#field-'+r.id),link('資料を寄せる','#research-requests'));
+  }
+  const readPack=n=>read('./field-notes/'+n+'.json').catch(()=>null);
+  const packs=Promise.all([1,2,3,4,5].map(readPack));
+  const books=Promise.all([records,packs,readPack('photos')]).then(([rows,parts,photos])=>{
+    const notes=parts.filter(Array.isArray).flat().filter(x=>/^NOTE-\d{3}$/.test(x.id)&&x.field&&x.fieldPref&&/^https:\/\//.test(x.url)&&Array.isArray(x.talk));
+    return {rows,notes,photos:photos||{},incomplete:parts.some(x=>!Array.isArray(x))};
+  });
+  window.fieldBook=books;
+  const editionReady=Promise.all([books,edition,read('./hexagrams.json')]);
+  editionReady.then(([{rows,notes,photos,incomplete},batch,hex])=>{
     if(!batch?.entries?.length)throw Error('edition');
-    const field=rows.filter(r=>r.field);
+    const field=[...notes,...rows.filter(r=>r.field)];
     const rowsByKey=new Map(field.map(r=>[r.fieldPref+r.field,r]));
     const visits=batch.entries.filter(v=>/^[a-f0-9]{16}$/.test(v.id)&&hex.includes(v.gua)&&v.name&&v.quote).map(v=>({...v,key:v.pref+v.name,year:v.day.slice(0,4),record:rowsByKey.get(v.pref+v.name)}));
     if(!visits.length)throw Error('empty');
     const byPlace=new Map();
     for(const v of visits){if(!byPlace.has(v.key))byPlace.set(v.key,[]);byPlace.get(v.key).push(v)}
+    const directory=[...byPlace.values()].map(([v])=>({key:v.key,url:placeURL(v),id:v.record?.id||'trail-'+v.id,name:v.name,pref:v.pref}));
+    window.dispatchEvent(new CustomEvent('field-places',{detail:directory}));
+    const kind=r=>!r?'資料調査待ち':r.review?'調査メモ':r.talk?'巡礼短編':'研究記事';
     const byGua=g=>visits.filter(v=>v.gua===g);
     const counts=xs=>{const t=new Map();for(const x of xs)t.set(x,(t.get(x)||0)+1);return [...t.entries()].sort((a,b)=>b[1]-a[1])};
     const stats=$('field-stats');stats.className='field-stats';
@@ -141,7 +197,7 @@
     };
     function list(){
       $('field-list').replaceChildren(...matches.slice(0,limit).map(v=>{
-        const b=btn(v.name,()=>jumpTo(v));b.append(make('small',v.pref+' · '+v.day+' · '+v.gua+(v.record?'　資料あり':'')));
+        const b=btn(v.name,()=>jumpTo(v));b.append(make('small',v.pref+' · '+v.day+' · '+v.gua+'　'+kind(v.record)+(photos[v.record?.id]?' ・写真':'')));
         b.dataset.visit=v.id;b.setAttribute('aria-pressed',String(v.id===selected));return b;
       }));
       $('field-more').hidden=matches.length<=limit;
@@ -150,7 +206,14 @@
       selected=v.id;
       for(const b of $('field-list').children)b.setAttribute('aria-pressed',String(b.dataset.visit===v.id));
       const all=byPlace.get(v.key),r=v.record;
-      result.replaceChildren(make('small',v.pref+'　/　'+v.cat+'　/　'+(r?'資料あり':'資料調査待ち'),'field-label'),make('h3',v.name));
+      result.replaceChildren(make('small',v.pref+'　/　'+v.cat+'　/　'+kind(r),'field-label'),make('h3',v.name));
+      const tools=make('div',null,'field-actions');
+      tools.append(direct(v.mapKey?'Google マップで地図・写真を見る ↗':'地名で地図を検索 ↗',placeURL(v)));
+      if(r?.point||r?.location)tools.append(btn('研究所の地図で見る',()=>{
+        window.dispatchEvent(new CustomEvent('field-focus',{detail:r.id}));location.hash='field-map';jump($('field-map'));
+      }));
+      result.append(tools);
+      if(photos[r?.id])result.append(picture(photos[r.id]));
       if(all.length>1)result.append(make('small','同じ場所の記録 '+all.length+'件。選択した訪問を先頭に表示。'));
       for(const x of [v,...all.filter(o=>o!==v)]){
         const div=make('div',null,'reading');
@@ -160,15 +223,12 @@
       }
       if(r&&reflections[r.id])result.append(make('small','影丸の記録に寄せて　／　AI主任研究員の後日談'),make('p',reflections[r.id]));
       if(v.note)result.append(make('small','ポーク河西の記録（本人の感想）'),make('p',v.note));
-      if(r){
+      if(r?.talk)shortNote(r);
+      else if(r){
         result.append(make('strong',r.title),make('p',r.summary));
         const thought=r.body.split('【AI主任研究員の考察】')[1];
         if(thought)result.append(make('small','AI主任研究員の考察　／　後日の解釈'),make('p',thought));
-        if(talks[r.id]){
-          const d=make('details');
-          d.append(make('summary','影丸と主任の対談を読む'),make('small','2026年12月31日にAIが構成した創作対談です。訪問時の原文は上の引用部分です。'),make('p','影丸（AI）　'+talks[r.id][0]),make('p','AI主任研究員　'+talks[r.id][1]));
-          result.append(d);
-        }
+        chat(r);
         attach(result,link('資料と記事を読む →',article(r.id)),link('記事の仮説・討論へ','#'+r.id));
         result.append(btn('研究討論室を開く',()=>{
           if(!$(r.id)){const q=$('search');q.value='';document.querySelector('#filters button')?.click()}
@@ -196,13 +256,13 @@
     function filter(){
       const q=norm(query.value); limit=8;
       matches=visits.filter(v=>(!pref.value||v.pref===pref.value)&&(!category.value||v.cat===category.value)&&(!year.value||v.year===year.value)&&(!gua.value||v.gua===gua.value)
-        &&(!q||norm([v.name,v.pref,v.gua,v.quote,v.note,v.record?.title,v.record?.themes?.join(' '),v.record?.summary].join(' ')).includes(q))
-        &&(!stage.value||(stage.value==='資料あり'?!!v.record:stage.value==='ポークの感想あり'?!!v.note:stage.value==='再訪あり'?byPlace.get(v.key).length>1:!v.record)));
+        &&(!q||norm([v.name,v.pref,v.gua,v.quote,v.note,v.record?.title,v.record?.themes?.join(' '),v.record?.summary,v.record?.thought,v.record?.source,v.record?.talk?.join(' ')].join(' ')).includes(q))
+        &&(!stage.value||(stage.value==='資料あり'?!!v.record:stage.value==='ポークの感想あり'?!!v.note:stage.value==='再訪あり'?byPlace.get(v.key).length>1:stage.value==='掲載写真あり'?!!photos[v.record?.id]:stage.value===kind(v.record))));
       matches.sort((a,b)=>Number(!!b.record)-Number(!!a.record));
-      filters.textContent=label(matches,'key')+'地点・'+matches.length+'件　／　資料のある記録を優先　／　最終照合 '+new Date(batch.checked_at).toLocaleDateString('ja-JP',{timeZone:'Asia/Tokyo'});
+      filters.textContent=label(matches,'key')+'地点・'+matches.length+'件　／　'+(incomplete?'一部の資料は読込に失敗しました。再読み込みしてください。':'')+'最終照合 '+new Date(batch.checked_at).toLocaleDateString('ja-JP',{timeZone:'Asia/Tokyo'});
       if(matches.length)show(matches[0]);else result.replaceChildren(make('p','一致する記録はありません。条件を減らしてお試しください。'));
       list();
-      window.dispatchEvent(new CustomEvent('field-filter',{detail:distinct(matches.map(v=>v.record?.id).filter(Boolean))}));
+      window.dispatchEvent(new CustomEvent('field-filter',{detail:distinct(matches.map(v=>v.key))}));
     }
     controls.forEach(c=>c.addEventListener(c===query?'input':'change',filter));
     $('field-more').onclick=()=>{limit+=10;list();$('field-list').children[limit-10]?.focus()};
@@ -226,14 +286,24 @@
     function route(){
       const h=location.hash.slice(1);
       if(h==='hex-lab'){$('hex-lab').open=true;return}
-      if(!/^(?:trail-[a-f0-9]{16}|field-FILE-\d{6})$/.test(h))return;
+      if(!/^(?:trail-[a-f0-9]{16}|field-(?:FILE-\d{6}|NOTE-\d{3}))$/.test(h))return;
       const v=visits.find(v=>'trail-'+v.id===h||v.record&&'field-'+v.record.id===h);
-      if(!v){result.textContent='この訪問は掲載を終了したか、現在照合中です。';jump(result);return}
+      if(!v){
+        const r=notes.find(n=>'field-'+n.id===h);
+        if(r){result.replaceChildren(make('small',r.fieldPref+' ／ '+r.field));shortNote(r);jump(result);return}
+        result.textContent='この訪問は掲載を終了したか、現在照合中です。';jump(result);return}
       if(!matches.includes(v)){reset();filter()}
       limit=Math.max(limit,matches.indexOf(v)+1);list();show(v,true);
     }
     filter();window.addEventListener('hashchange',route);route();
   }).catch(()=>{
+    books.then(({notes,photos})=>{
+      function offline(){
+        const r=notes.find(n=>'#field-'+n.id===location.hash);
+        if(r){result.replaceChildren(make('small',r.fieldPref+' ／ '+r.field));if(photos[r.id])result.append(picture(photos[r.id]));shortNote(r);jump(result)}
+      }
+      offline();window.addEventListener('hashchange',offline);
+    });
     $('field-stats').textContent='巡礼記録を現在取得できません。調査記事は下のリンクから読めます。';
     for(const e of [...controls,$('field-reset'),$('field-random')])e.disabled=true;
     $('hex-notes').textContent='記録を読み込めませんでした。時間をおいて再度お試しください。';

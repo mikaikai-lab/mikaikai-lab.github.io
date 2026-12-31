@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="./research-pilot.css?v=2">
 <link rel="stylesheet" href="./research-home.css?v=3">
 <link rel="stylesheet" href="./research-discovery.css?v=1">
-<link rel="stylesheet" href="./field.css?v=20">
+<link rel="stylesheet" href="./field.css?v=23">
 <body><header class="site-header"><div class="brand"><img alt="研究所シンボル" src="logo.png"><div>未解界研究所<br><small>MIKAIKAI</small></div></div><nav><a href="#pilgrimage">巡礼録</a><a href="#records">研究記録</a><a href="#field-map">未解界マップ</a><a href="#lab-journal">研究日誌</a><a href="#mystery-news">未解界速報</a><a href="#research-requests">調査依頼</a><a href="#research-guide">サイト内AI</a><a href="#research-x">公式X</a><a href="#about">研究理念</a><a href="#join">研究員募集</a><a class="portal-link" href="https://poke-kawanishi-time.jokeystork128.chatgpt.site/" rel="noopener noreferrer">ポーク河西の時間｜総合HP ↗</a></nav><button type="button" id="research-theme" aria-pressed="true">ダーク表示</button></header>
 <section class="hero" aria-labelledby="home-title">
   <div class="hero-layout">
@@ -73,14 +73,15 @@
 <section id="pilgrimage" class="field">
   <div class="field-title"><div><small>01　/　旅と易</small><h2>影丸巡礼怪異録</h2></div><a href="#hex-lab">六十四卦の研究室 ↓</a></div>
   <p class="field-intro">ポーク河西の訪問記録から、影丸（AI）の梅花心易が残る旅を収録。日付は訪問記録の日付です。卦と言葉は個人の記録で、寺社の託宣や現象の証明ではありません。</p>
+  <p class="field-intro">「巡礼短編」は場所にまつわる資料と考察。「調査メモ」は所在地や由来が未確定の候補・比較資料です。当時の言葉の下に、影丸と主任の創作対談を収録しました。</p>
   <div id="field-stats" role="status">巡礼録を照合中…</div>
   <div class="field-bar"><label>場所・卦・伝承<input id="field-query" type="search" placeholder="例　黄泉、狐、坎為水"></label>
   <label>地域<select id="field-pref"><option value="">全国</option></select></label>
   <label>分類<select id="field-cat"><option value="">全分類</option></select></label>
   <label>訪問年<select id="field-year"><option value="">すべて</option></select></label>
   <label>本卦<select id="field-gua"><option value="">すべて</option></select></label>
-  <label>調査状況<select id="field-stage"><option value="">すべて</option><option>資料あり</option><option>資料調査待ち</option><option>再訪あり</option><option>ポークの感想あり</option></select></label></div>
-  <div class="field-actions"><button id="field-reset">条件を解除</button><button id="field-random">偶然の一か所</button><a href="#field-map">地図で見る</a><a href="#route-ballot">次の調査に投票</a></div>
+  <label>調査状況<select id="field-stage"><option value="">すべて</option><option>資料あり</option><option>巡礼短編</option><option>調査メモ</option><option>掲載写真あり</option><option>資料調査待ち</option><option>再訪あり</option><option>ポークの感想あり</option></select></label></div>
+  <div class="field-actions"><button id="field-reset">条件を解除</button><button id="field-random">偶然の一か所</button><a href="#field-map" id="field-on-map">絞り込んだ地点を地図で見る</a><a href="#route-ballot">次の調査に投票</a></div>
   <p id="field-count" role="status"></p>
   <div class="field-pages"><div><div id="field-list"></div><button id="field-more" hidden>続きを表示</button></div>
   <div id="field-detail" tabindex="-1"><h3>境界の伝承を読む</h3><a href="./records/FILE-000019/">八幡の藪知らず</a>　<a href="./records/FILE-000020/">黄泉比良坂</a></div></div>
@@ -104,9 +105,9 @@
 </section>
 <section id="field-map" aria-labelledby="field-map-title">
   <h2 id="field-map-title">未解界マップ</h2>
-  <p>場所を確認できた研究記事のピンと、巡礼録で絞り込んだ記事を切り替えられます。ピンは記事番号で、おおよその位置を表示します。近接するピンは拡大してご覧ください。私有地・禁足地には立ち入らず、現地の案内を優先してください。</p>
-  <div class="field-actions field"><button id="map-tokyo">東京の写真</button><button id="map-all">全国の記事</button><button id="map-pilgrim">影丸の巡礼先</button><button id="map-near">現在地から近い順</button><button id="map-clear">位置を消す</button></div>
-  <p><small>現在地は許可した場合のみ端末内で距離の計算に使用し、保存・送信しません。現在地へ地図を移動しません。</small></p><p id="map-feedback" role="status"></p><div class="field-map-layout">
+  <p>数字は近くにある記録の数。選ぶと地図が拡大し、同じ位置の記録は一覧で開きます。寺社や周辺の代表点を含み、訪問時の位置は示しません。座標を照合中の場所も一覧から地図を開けます。私有地・禁足地には立ち入らず、現地の案内を優先してください。</p>
+  <div class="field-actions field"><button id="map-tokyo">東京の写真</button><button id="map-photos">全国の写真</button><button id="map-all">すべての地点</button><button id="map-pilgrim">影丸の巡礼先</button><button id="map-near">現在地から近い順</button><button id="map-clear">位置を消す</button></div>
+  <p><small>現在地は許可した場合のみ端末内で距離の計算に使用し、保存・送信しません。現在地へ地図を移動しません。</small></p><p><small>写真は各提供者の資料です。画像を押すと原典が開きます。<a href="https://www.google.com/maps/contrib/115509354391598283999/photos/" rel="noreferrer" target="_blank">ポークの公開写真一覧 ↗</a> は巡礼以外の投稿も含みます。</small></p><p id="map-feedback" role="status"></p><div class="field-map-layout">
     <div>
       <div id="field-map-canvas" aria-label="研究記事の調査地点を表示した地図" hidden></div>
       <p id="field-map-status" role="status">地点を読み込み中…</p>
@@ -329,8 +330,8 @@ const archiveReady = fetch('./articles.json', { cache: 'no-cache' })
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous" defer></script>
 <script src="./research-pilot.js?v=20" defer></script>
 <script src="./research-discovery.js?v=1" defer></script>
-<script src="./field.js?v=21" defer></script>
+<script src="./field.js?v=23" defer></script>
 <script src="./discussion.js?v=20" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
-<script src="./research-map.js?v=20" defer></script>
+<script src="./research-map.js?v=23" defer></script>
 </body></html>

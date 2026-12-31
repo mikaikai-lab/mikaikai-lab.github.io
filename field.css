@@ -54,3 +54,24 @@
  .site-header nav{max-width:100%;font-size:.9rem}
  #field-detail{scroll-margin:1rem}
 }
+.journey-picture{margin:1em 0;overflow-wrap:anywhere}
+.journey-picture img{display:block;width:100%;max-height:23rem;object-fit:contain;background:var(--field);border-radius:3px}
+.journey-picture img[hidden]{display:none}
+.journey-picture figcaption{font-size:.8rem;color:var(--muted);padding:.45em 0;line-height:1.6}
+.journey-chat{border-block:1px solid var(--border);padding:1em 0}
+.journey-chat p{line-height:1.85;max-width:88%;margin:.7rem 0;padding:.75em 1em;background:var(--raised);border-inline-start:2px solid var(--gold)}
+.journey-chat b{display:block;color:var(--gold);font-size:.78rem}
+.journey-chat .chief{margin-left:auto;border-color:var(--accent)}
+.journey-chat .chief b{color:var(--accent)}
+#field-map .field-map-place{overflow-wrap:anywhere}
+#field-map .field-map-place small{display:block;font-size:.73rem;line-height:1.6}
+#field-map .field-map-place a{font-size:.9rem}
+#field-map .field-map-place button{padding:.3rem;font-size:.8rem}
+#field-map .journey-picture{margin:0}
+#field-map .journey-picture img{max-height:8rem}
+#field-map .journey-picture figcaption,#field-map .journey-picture figcaption a{font-size:.68rem}
+#field-map .journey span{background:#26625d}
+#field-map .cluster span{background:#4b4142;border-color:#efca8e;box-shadow:0 0 0 3px #64422d3b}
+#field-map .leaflet-popup-content{overflow-wrap:anywhere}
+#field-map .field-map-place .journey-picture img{max-height:6rem}
+#field-map .field-map-place .journey-picture figcaption{line-height:1.4}

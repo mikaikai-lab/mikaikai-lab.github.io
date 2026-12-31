@@ -54,6 +54,9 @@ for(const r of data){
   if(blocks.length===1&&((r.本卦&&r.本卦!==gua)||(r.当時の言葉&&!quote.startsWith(r.当時の言葉.trim()))))continue;
   const id=createHash('sha256').update([pref,name,day].join('|')).digest('hex').slice(0,16);
   const v={id,name,pref,cat,day,gua,quote};
+  // Public venue IDs only. Do not export review links, profile data or raw URLs.
+  const key19=r.場所ID;
+  if(typeof key19==='string'&&(/^cid:[1-9]\d{0,19}$/.test(key19)&&BigInt(key19.slice(4))<=18446744073709551615n||/^ChI[\w-]{14,120}$/.test(key19)))v.mapKey=key19;
   if(blocks.length===1&&hex.includes(r.之卦))v.change=r.之卦;
   const video=r.動画URL?.match(/^https:\/\/(?:youtu\.be\/|(?:www\.)?youtube\.com\/(?:watch\?v=|shorts\/|live\/))([\w-]{11})(?:[?&].*)?$/);
   const line=lines.slice(j).find(t=>t&&!risky.test(t)&&reviewed.has(createHash('sha256').update([pref,name,day,t].join('|')).digest('hex')));

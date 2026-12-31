@@ -33,6 +33,7 @@
   }
 
   function recordLink(record, label) {
+    if(record.short||record.waiting)return link(label,record.waiting?'#'+record.id:'#field-'+record.id);
     const anchor = link(label, '#' + record.id);
     anchor.addEventListener('click', event => {
       if (location.hash === anchor.hash && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
@@ -48,15 +49,19 @@
     card.className = 'field-map-place';
     const info = document.createElement('div');
     const area = document.createElement('small');
-    area.textContent = place.area;
+    area.textContent = place.area+(record.review?' ・ 調査メモ':'')+(!pin(record)?' ・ ピン未確定':'');
     const title = document.createElement('h3');
     title.append(recordLink(record, place.name));
     const summary = document.createElement('p');
-    summary.textContent = record.summary;
+    summary.textContent = record.short?record.title:record.summary;
     info.append(area, title, summary);
-    if(place.photo) card.append(photoFigure(place.photo),info);
-    else {card.classList.add('plain-place');card.append(el('b',record.id.slice(-2)),info)}
-    if(record.field) info.append(link("影丸の記録", "#field-"+record.id));
+    if(record.picture)card.append(window.journeyPicture(record.picture),info);
+    else if(place.photo) card.append(photoFigure(place.photo),info);
+    else {card.classList.add('plain-place');card.append(el('b',record.waiting?'…':record.short?'旅'+Number(record.id.slice(5)):record.id.slice(-2)),info)}
+    if(record.field&&!record.short&&!record.waiting&&record.url)info.append(link('影丸の記録','#field-'+record.id),'　');
+    if(record.url)info.append(out('地図・写真 ↗',record.url),'　');
+    if(pin(record)&&L){const b=el('button','ピンを見る');b.type='button';b.onclick=()=>focusMap(record);info.append(b)}
+    if(record.point){const p=el('small','位置資料　');p.append(out(record.point.via,record.point.source));info.append(p)}
     if(record.km!=null){const d=el('small','約'+record.km.toFixed(1)+' km　');d.className='km';info.prepend(d)}
     return card;
   }
@@ -68,22 +73,25 @@
     const title = document.createElement('h3');
     title.textContent = place.name;
     const summary = document.createElement('p');
-    summary.textContent = record.summary;
+    summary.textContent = record.short?record.title:record.summary;
 
     const coordinates = new URLSearchParams({ api: '1', query: place.lat + ',' + place.lon });
     const links = document.createElement('div');
     links.className = 'field-map-popup-links';
     links.append(
       recordLink(record, '研究記録を読む'),
-      link('Google マップで見る', 'https://www.google.com/maps/search/?' + coordinates),
+      out('Google マップで見る',record.url||'https://www.google.com/maps/search/?' + coordinates),
     );
     panel.append(title);
-    if(place.photo) panel.append(photoFigure(place.photo));
-    if(record.field)links.append(link('影丸の記録','#field-'+record.id));
+    if(record.picture)panel.append(window.journeyPicture(record.picture));
+    else if(place.photo) panel.append(photoFigure(place.photo));
+    if(record.field&&!record.short&&record.url)links.append(link('影丸の記録','#field-'+record.id));
     panel.append(summary,links);
     return panel;
   }
 
+  function out(t,url){const a=link(t,url);a.target='_blank';a.rel='noopener noreferrer';return a}
+  const pin=r=>Number.isFinite(r.location.lat)&&Number.isFinite(r.location.lon);
   const el=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
   const $=id=>document.getElementById(id);
   const feedback=$('map-feedback');
@@ -94,13 +102,55 @@
     const h=Math.sin((p.lat-a)*rad/2)**2+Math.cos(a*rad)*Math.cos(p.lat*rad)*Math.sin((p.lon-b)*rad/2)**2;
     return 12742*Math.asin(Math.min(1,Math.sqrt(h)));
   }
+  let current=[],directory=[],base=[],focused=null;
+  function focusMap(r){
+    if(!map||!pin(r))return;
+    canvas.scrollIntoView({block:'center'});
+    map.setView([r.location.lat,r.location.lon],16,{animate:false});
+    L.popup({maxWidth:270,maxHeight:255}).setLatLng([r.location.lat,r.location.lon]).setContent(placePopup(r)).openOn(map);
+  }
+  function draw(){
+    markers.clearLayers();
+    // Merge neighbouring points at the current zoom and keep shared precincts selectable.
+    const groups=[];
+    for(const r of current){
+      const pos=[r.location.lat,r.location.lon],pt=map.latLngToLayerPoint(pos);
+      let g=groups.find(t=>t.pt.distanceTo(pt)<38);
+      if(!g){g={pt,pos,items:[]};groups.push(g)}
+      g.items.push(r);
+    }
+    for(const {pos,items} of groups){
+      const count=items.length,r=items[0],title=count===1?r.location.name:count+'件の記録';
+      const icon=L.divIcon({className:'field-map-pin '+(count>1?'cluster':r.short?'journey':'standard'),html:'<span aria-hidden="true">'+(count>1?count:r.short?'旅':'研')+'</span>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-13]});
+      const m=L.marker(pos,{icon,title}).addTo(markers);
+      m.getElement()?.setAttribute('aria-label',title);
+      if(count===1)m.bindPopup(()=>placePopup(r),{maxWidth:270,maxHeight:250});
+      else if(map.getZoom()<18&&items.some(x=>x.location.lat!==pos[0]||x.location.lon!==pos[1])){
+        m.on('click',()=>map.fitBounds(items.map(x=>[x.location.lat,x.location.lon]),{padding:[30,30],maxZoom:18}));
+      }else m.bindPopup(()=>{
+        const box=el('div','この周辺の記録');box.className='field-map-popup';
+        for(const row of items){const p=el('p','');p.append(recordLink(row,row.field||row.location.name));box.append(p)}
+        return box;
+      },{maxWidth:270,maxHeight:220});
+    }
+  }
   function render(){
-    const rows=records.filter(r=>filter==='tokyo'?r.location.photo:filter==='visit'?allowed?.includes(r.id):true)
-      .map(r=>({...r,km:near?distance(near,r.location):null}));
-    if(near)rows.sort((a,b)=>a.km-b.km);
+    const fresh=new Map(directory.map(x=>[x.key,x]));
+    records=base.map(x=>({...x,url:fresh.get(x.key)?.url}));
+    for(const v of directory)if(v.id.startsWith('trail-'))records.push({...v,waiting:true,field:v.name,location:{name:v.name,area:v.pref},summary:'資料調査待ち'});
+    const rows=records.filter(r=>{
+      const image=r.picture||r.location.photo;
+      if(filter==='tokyo')return image&&/^(東京都|品川区|千代田区)/.test(r.location.area);
+      if(filter==='photos')return image;
+      if(filter==='visit')return allowed?.includes(r.key);
+      if(filter==='focus')return r.id===focused;
+      return true;
+    }).map(r=>({...r,km:near&&pin(r)?distance(near,r.location):null}));
+    if(near)rows.sort((a,b)=>(a.km??Infinity)-(b.km??Infinity));
+    current=rows.filter(pin);
     list.replaceChildren(...rows.map(placeCard));list.scrollTop=0;
-    feedback.textContent=(filter==='visit'?'巡礼録の絞り込みに一致する記事　':'')+rows.length+'地点'+(near?'　現在地からの直線距離順':'')+(filter==='visit'?'。座標を確認した記事に限ります。':'');
-    for(const [id,key] of [['all','all'],['tokyo','tokyo'],['pilgrim','visit']])$('map-'+id).setAttribute('aria-pressed',String(filter===key));
+    feedback.textContent=(filter==='visit'?'巡礼録と連動　':'')+rows.length+'件中 '+current.length+'件に位置情報あり ・ 写真 '+rows.filter(r=>r.picture||r.location.photo).length+'件'+(near?'　直線距離順（位置未確定は末尾）':'');
+    for(const [id,key] of [['all','all'],['tokyo','tokyo'],['photos','photos'],['pilgrim','visit']])$('map-'+id).setAttribute('aria-pressed',String(filter===key));
     if(!L){status.textContent='背景地図を取得できません。地点一覧から記事を開けます。';return}
     if(!map){
       canvas.hidden=false;status.hidden=true;
@@ -108,18 +158,18 @@
       L.control.attribution({prefix:false}).addTo(map);
       const layer=L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル（国土地理院）</a>'});
       layer.on('load',()=>{status.hidden=!!canvas.querySelector('.leaflet-tile-loaded');status.textContent='地図を取得できない場合は地点一覧をご利用ください。'});
-      layer.addTo(map);markers=L.layerGroup().addTo(map);
+      layer.addTo(map);markers=L.layerGroup().addTo(map);map.on('zoomend',draw);
     }
-    markers.clearLayers();
-    const points=rows.map(r=>[r.location.lat,r.location.lon]);
-    if(points.length)map.fitBounds(points,{padding:[25,25],maxZoom:15});
-    rows.forEach((r,i)=>{
-      const icon=L.divIcon({className:'field-map-pin',html:'<span aria-hidden="true">'+Number(r.id.slice(5))+'</span>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-13]});
-      const m=L.marker(points[i],{icon,title:r.location.name}).addTo(markers);
-      m.getElement()?.setAttribute('aria-label',r.location.name);
-      m.bindPopup(()=>placePopup(r),{maxWidth:270});
-    });
+    map.closePopup();
+    const points=current.map(r=>[r.location.lat,r.location.lon]);
+    if(points.length)map.fitBounds(points,{padding:[25,25],maxZoom:15,animate:false});
+    else map.setView([36,138],5,{animate:false});
+    draw();
   }
+  window.addEventListener('field-places',e=>{directory=e.detail;if(base.length)render()});
+  window.addEventListener('field-focus',e=>{focused=e.detail;filter='focus';render()});
+  $('field-on-map').onclick=()=>{if(allowed){filter='visit';render()}};
+  $('map-photos').onclick=()=>{filter='photos';render()};
   $('map-pilgrim').disabled=true;
   window.addEventListener('field-filter',e=>{allowed=e.detail;$('map-pilgrim').disabled=false;if(filter==='visit')render()});
   $('map-all').onclick=()=>{filter='all';render()};
@@ -134,5 +184,9 @@
   };
   $('map-clear').onclick=()=>{request++;near=null;render()};
   window.addEventListener('pagehide',()=>{request++;near=null;list.querySelectorAll('.km').forEach(e=>e.remove())});
-  archiveReady.then(data=>{records=data.filter(r=>r.location&&Number.isFinite(r.location.lat)&&Number.isFinite(r.location.lon));render()});
+  window.fieldBook.then(({rows,notes,photos})=>{
+    const files=rows.filter(r=>r.location&&pin(r)).map(r=>({...r,key:r.fieldPref+r.field,picture:photos[r.id]}));
+    base=[...files,...notes.filter(n=>!files.some(x=>x.key===n.fieldPref+n.field)).map(n=>({...n,key:n.fieldPref+n.field,short:true,picture:photos[n.id],location:{...n.point,name:n.field,area:n.fieldPref+(n.point&&n.point.area!=='周辺'?' ・ '+n.point.area:'')}}))];
+    render();
+  }).catch(()=>{status.hidden=false;status.textContent='地図を読み込めませんでした。巡礼録からも地図を開けます。'});
 })();

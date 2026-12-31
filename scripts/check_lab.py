@@ -37,6 +37,28 @@ for a in articles:
  for s in a.get('sources',[]):
   if 'https://' in s: external.add('https://'+s.split('https://',1)[1])
 parsed[''].ids.update(a['id'] for a in articles)
+notes=sum((data('field-notes/'+str(i)+'.json') for i in range(1,6)),[])
+photos=data('field-notes/photos.json')
+assert len({n['id'] for n in notes})==len(notes)
+assert len({(n['fieldPref'],n['field']) for n in notes})==len(notes)
+for n in notes:
+ assert re.fullmatch(r'NOTE-\d{3}',n['id']) and type(n['review']) is bool,n
+ parsed[''].ids.add('field-'+n['id'])
+ assert all(n[k] for k in ['title','summary','thought','source','field','fieldPref'])
+ assert len(n['talk'])>=4 and len(n['talk'])%2==0 and all(n['talk'])
+ assert not {'id_raw','day','quote','mapKey','video','gua'}&n.keys()
+ external.add(n['url'])
+ if 'point' in n:
+  p=n['point']
+  assert not n['review'] and 20<p['lat']<46 and 122<p['lon']<154
+  external.add(p['source'])
+for key,p in photos.items():
+ assert key in catalog or any(n['id']==key and not n['review'] for n in notes)
+ assert p['credit'] and p['alt'] and p['license']
+ assert urlsplit(p['source']).hostname=='commons.wikimedia.org'
+ assert urlsplit(p['src']).hostname=='upload.wikimedia.org'
+ external.update([p['src'],p['source'],p['licenseUrl']])
+assert all(urlsplit(u).scheme=='https' and urlsplit(u).hostname and not urlsplit(u).username for u in external)
 for p,doc in parsed.items():
  for href in doc.urls:
   url=urlsplit(urljoin(origin+p,href))
@@ -62,5 +84,6 @@ log=data('research-log.json')
 for j in log['journal']:assert j['record'] in catalog
 for _,_,k in log['timeline']:assert k in catalog
 print('PASS',len(pages),'pages,',sum(len(x.urls) for x in parsed.values()),'references. Catalog, X, news, journal, anchors and sitemap consistent.')
+print('PASS',len(notes),'notes,',sum(n['review'] for n in notes),'under review,',sum('point' in n for n in notes),'mapped,',len(photos),'photo credits')
 if '--external' in sys.argv:
  print(*sorted(u for u in external if not u.startswith(('https://social-plugins.line.me','https://x.com/search'))),sep='\n')
