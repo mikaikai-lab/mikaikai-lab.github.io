@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="./research-pilot.css?v=2">
 <link rel="stylesheet" href="./research-home.css?v=3">
 <link rel="stylesheet" href="./research-discovery.css?v=1">
-<link rel="stylesheet" href="./field.css?v=24">
+<link rel="stylesheet" href="./field.css?v=25">
 <body><header class="site-header"><div class="brand"><img alt="研究所シンボル" src="logo.png"><div>未解界研究所<br><small>MIKAIKAI</small></div></div><nav><a href="#pilgrimage">巡礼録</a><a href="#records">研究記録</a><a href="#field-map">未解界マップ</a><a href="#lab-journal">研究日誌</a><a href="#mystery-news">未解界速報</a><a href="#research-requests">調査依頼</a><a href="#research-guide">サイト内AI</a><a href="#research-x">公式X</a><a href="#about">研究理念</a><a href="#join">研究員募集</a><a class="portal-link" href="https://poke-kawanishi-time.jokeystork128.chatgpt.site/" rel="noopener noreferrer">ポーク河西の時間｜総合HP ↗</a></nav><button type="button" id="research-theme" aria-pressed="true">ダーク表示</button></header>
 <section class="hero" aria-labelledby="home-title">
   <div class="hero-layout">
@@ -119,6 +119,11 @@
     <p class="field-intro">気になる一枚を選ぶと、巡礼録または研究記事が開きます。写真の下の撮影者名から原典と大きな画像を確認できます。撮影日と訪問日は異なる場合があります。</p>
     <div class="field-actions"><label>地域<select id="gallery-pref"><option value="">全国</option></select></label><button type="button" id="gallery-random">一枚選んで読む</button></div>
     <div id="gallery-grid"></div>
+    <dialog id="photo-view" aria-labelledby="photo-name">
+      <div class="field-actions"><strong id="photo-name" aria-live="polite"></strong><button type="button" id="photo-dismiss" autofocus>閉じる</button></div>
+      <div id="photo-focus"></div>
+      <div class="field-actions"><button type="button" id="photo-prev">← 前の写真</button><button type="button" id="photo-next">次の写真 →</button><a id="photo-read">記事を読む</a></div>
+    </dialog>
   </details>
 </section>
 <section class="field" id="route-ballot"><h2>次の現地調査、どの謎を深掘りする？</h2>
@@ -339,5 +344,5 @@ const archiveReady = fetch('./articles.json', { cache: 'no-cache' })
 <script src="./field.js?v=24" defer></script>
 <script src="./discussion.js?v=20" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
-<script src="./research-map.js?v=24" defer></script>
+<script src="./research-map.js?v=25" defer></script>
 </body></html>

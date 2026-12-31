@@ -191,18 +191,41 @@
     const read=r=>r.field?'#field-'+r.id:'#'+r.id;
     const places=[...new Set(works.map(area))].sort((a,b)=>a.localeCompare(b,'ja'));
     for(const t of places){const o=el('option',t);o.value=t;region.append(o)}
-    let items=works;
+    let items=works,cursor=0;
+    const viewer=$('photo-view');
+    function enlarge(index){
+      if(!items.length)return;
+      cursor=(index+items.length)%items.length;
+      const row=items[cursor],image=window.journeyPicture(row.picture||row.location.photo);
+      image.querySelector('img').loading='eager';
+      $('photo-name').textContent=(cursor+1)+' / '+items.length+'　'+(row.field||row.location.name);
+      $('photo-focus').replaceChildren(image);
+      $('photo-read').href=read(row);
+      if(!viewer.open)viewer.showModal();
+    }
+    $('photo-prev').onclick=()=>enlarge(cursor-1);
+    $('photo-next').onclick=()=>enlarge(cursor+1);
+    $('photo-dismiss').onclick=$('photo-read').onclick=()=>viewer.close();
+    viewer.addEventListener('keydown',e=>{
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();enlarge(cursor+(e.key==='ArrowLeft'?-1:1))}
+    });
+    window.addEventListener('hashchange',()=>{if(viewer.open)viewer.close()});
     function showImages(){
       items=works.filter(r=>!region.value||region.value===area(r));
       count.textContent=items.length+'枚';
       if(!host.open)return;
-      grid.replaceChildren(...items.map(r=>{
+      grid.replaceChildren(...items.map((r,index)=>{
         const photo=r.picture||r.location.photo;
         const fig=window.journeyPicture(photo),a=fig.querySelector('a');
         a.href=read(r);a.target='_self';a.className='photo-target';
         a.append(el('strong',r.field||r.location.name),el('small',area(r)+'　／　'+r.title));
         const img=fig.querySelector('img');
         img.onerror=()=>{img.hidden=true;img.after(el('small','画像を読み込めません。提供者名から原典へ。'))};
+        if(typeof viewer.showModal==='function'){
+          const btn=el('button','拡大');btn.type='button';btn.className='photo-enlarge';
+          btn.setAttribute('aria-label',photo.alt+'を拡大');btn.onclick=()=>enlarge(index);
+          fig.append(btn);
+        }
         return fig;
       }));
     }
