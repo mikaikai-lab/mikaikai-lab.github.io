@@ -29,3 +29,12 @@ const feed=data('v3-feed.json'),html=read('index.html');
 assert.deepEqual(feed.articles.map(x=>x.id),data('records/catalog.json').slice(0,10));
 for(const u of Object.values(feed.rooms))assert.ok(html.includes('id="'+new URL(u).hash.slice(1)+'"'));
 console.log('PASS X latest 5 plus 11 URL cases, ballot deduplication, pending, tie and no-vote, date exclusion, portal import, timestamps, published feed.');
+const closing=JSON.parse(script.split('const closing=')[1].split(';\nconst prompts=')[0]);
+const locations=[...data('articles.json').filter(r=>r.field),...[1,2,3,4,5].flatMap(n=>data('field-notes/'+n+'.json'))];
+for(const r of locations){
+ if((r.talk||[]).length>=10)continue;
+ assert.equal(closing[r.id]?.length,2,r.id);
+ assert.ok(closing[r.id].every(t=>typeof t==='string'&&t.trim()),r.id)
+}
+assert.equal(new Set(Object.values(closing).map(pair=>pair.join(' '))).size,Object.keys(closing).length);
+console.log('PASS',locations.length,'dialogues with distinct endings or complete scripts');
