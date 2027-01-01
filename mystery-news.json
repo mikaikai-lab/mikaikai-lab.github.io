@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01",
+  "checked_at": "2027-01-02",
   "items": [
     {
       "id": "naoj-closest-full-moon-2027-01-22",
@@ -43,6 +43,17 @@
       "summary": "国立天文台によると、東京付近では1月4日午前5時ごろが見頃。暗い場所なら1時間に15〜20個ほど見える予想です。流星群の名は、現在の星座にはない「壁面四分儀座」に由来します。",
       "source": "国立天文台",
       "url": "https://www.nao.ac.jp/astro/sky/2027/01-topics03.html",
+      "record": null
+    },
+    {
+      "id": "tnm-hitsuji-2027-01",
+      "category": "展示・資料",
+      "date": "2027-01-01",
+      "date_label": "2027年1月1日〜31日",
+      "title": "昔の日本では、なぜ羊がヤギのように描かれた？",
+      "summary": "東京国立博物館の未年特集では、羊を描いた絵や染織品を紹介。近代まで飼育がまれだった日本では、ヤギに似た姿の作品も残りました。正倉院宝物を写した屛風の模本では、角の巻き方にも注目です。",
+      "source": "東京国立博物館",
+      "url": "https://www.tnm.jp/modules/r_event/index.php?cid=5&controller=dtl&id=11845&lang=ja",
       "record": null
     },
     {
@@ -121,17 +132,6 @@
       "source": "日本大学理工学部 阿部研究室",
       "url": "https://aero.cst.nihon-u.ac.jp/abe-s/2026/12/17/geminid-fireball-2026-asahi/",
       "record": "FILE-000018"
-    },
-    {
-      "id": "kuki-2026-12-11",
-      "category": "伝承・歴史",
-      "date": "2026-12-11",
-      "date_label": "12月11日・公式ページ更新",
-      "title": "江戸時代の古文書から、うつろ舟の謎を考える",
-      "summary": "久喜市の郷土資料館が岡田家文書の特別展を紹介。江戸期の地域資料から伝承がどう記録されたかをたどる機会です。 後期は12月26日から2027年3月7日まで。12月28日〜1月4日は年末年始休館です。",
-      "source": "久喜市",
-      "url": "https://www.city.kuki.lg.jp/miryoku/rekishi_bunkazai/kyodo/1002303/1013118.html",
-      "record": "FILE-000017"
     }
   ]
 }
